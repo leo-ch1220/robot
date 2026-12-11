@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>機器人電漿飛彈射擊戰（科技橫屏版）</title>
+  <title>機器人電漿飛彈射擊戰（雙關卡科技版）</title>
   <!-- MediaPipe Hands -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
@@ -35,7 +35,6 @@
       background: radial-gradient(circle at 50% 45%, #0a192f 0%, #030712 100%);
     }
 
-    /* CSS 滿版全螢幕備援 */
     #game-container.pseudo-fullscreen {
       position: fixed !important;
       top: 0 !important;
@@ -59,7 +58,7 @@
       display: block;
     }
 
-    /* 科技感四角戰術邊框裝飾 */
+    /* 科技感四角戰術邊框 */
     .hud-corner {
       position: absolute;
       width: 34px;
@@ -105,7 +104,6 @@
       font-size: 24px;
       color: #00f5d4;
       margin-bottom: 10px;
-      letter-spacing: 1px;
     }
 
     #rotate-overlay p {
@@ -121,12 +119,12 @@
       }
     }
 
-    /* 頂部科技 HUD（加大字級適應 200 公分觀看距離） */
+    /* 頂部科技 HUD */
     .hud-top {
       position: absolute;
       top: 12px;
-      left: 18px;
-      right: 18px;
+      left: 16px;
+      right: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -134,62 +132,112 @@
       pointer-events: none;
     }
 
-    .hud-box {
-      background: rgba(6, 18, 36, 0.85);
-      border: 2px solid #00f5d4;
-      border-radius: 10px;
-      padding: 8px 18px;
-      box-shadow: 0 0 16px rgba(0, 245, 212, 0.3), inset 0 0 10px rgba(0, 245, 212, 0.15);
-      pointer-events: auto;
+    .hud-left-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .hud-box {
+      background: rgba(6, 18, 36, 0.88);
+      border: 2px solid #00f5d4;
+      border-radius: 10px;
+      padding: 7px 14px;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .score-label {
-      font-size: 16px;
+      font-size: 14px;
       color: #00f5d4;
       font-weight: 800;
-      letter-spacing: 1px;
     }
 
     .score-value {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
     }
 
+    /* 關卡切換按鈕組 */
+    .level-switch {
+      display: flex;
+      background: rgba(6, 18, 36, 0.9);
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .lvl-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s;
+    }
+
+    .lvl-btn.active {
+      background: #38bdf8;
+      color: #030712;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    /* 目標英文字母框 */
     .target-box {
-      background: linear-gradient(135deg, rgba(14, 30, 56, 0.95), rgba(5, 15, 30, 0.95));
+      background: linear-gradient(135deg, rgba(14, 30, 56, 0.96), rgba(5, 15, 30, 0.96));
       border: 3px solid #ffbe0b;
       border-radius: 14px;
-      padding: 6px 26px;
+      padding: 6px 22px;
       display: flex;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 0 24px rgba(255, 190, 11, 0.65), inset 0 0 12px rgba(255, 190, 11, 0.25);
-      animation: pulseTarget 1.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseTarget {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+      box-shadow: 0 0 24px rgba(255, 190, 11, 0.65);
     }
 
     .target-title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: #ffbe0b;
-      letter-spacing: 1px;
     }
 
-    .target-letter {
-      font-size: 44px;
+    .target-letters-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .target-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 48px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: rgba(255, 190, 11, 0.16);
+      border: 2px solid #ffbe0b;
+      font-size: 36px;
       font-weight: 900;
       color: #ffffff;
       line-height: 1;
-      text-shadow: 0 0 14px #ffbe0b, 0 0 28px #ff9f1c;
+      text-shadow: 0 0 14px #ffbe0b;
+      transition: all 0.25s;
+    }
+
+    .target-chip.hit {
+      background: rgba(0, 245, 212, 0.28);
+      border-color: #00f5d4;
+      color: #00f5d4;
+      text-shadow: 0 0 12px #00f5d4;
+      transform: scale(0.92);
     }
 
     /* 全螢幕按鈕 */
@@ -198,19 +246,17 @@
       color: #00f5d4;
       border: 2px solid #00f5d4;
       border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 16px;
+      padding: 9px 15px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       pointer-events: auto;
       touch-action: manipulation;
       box-shadow: 0 0 14px rgba(0, 245, 212, 0.35);
-      transition: all 0.15s;
     }
 
     #fullscreen-btn:active {
       transform: scale(0.94);
-      background: rgba(0, 245, 212, 0.35);
     }
 
     /* 右側無限彈藥能源核心面板 */
@@ -235,25 +281,14 @@
       font-size: 13px;
       font-weight: 800;
       color: #7dd3fc;
-      letter-spacing: 1px;
     }
 
     .ammo-infinite {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       color: #00f5d4;
       line-height: 1;
       text-shadow: 0 0 12px #00f5d4;
-    }
-
-    .missile-icon {
-      font-size: 24px;
-      animation: floatMissile 1.5s infinite ease-in-out;
-    }
-
-    @keyframes floatMissile {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
     }
 
     /* 左下角科技提示橫幅 */
@@ -270,7 +305,6 @@
       color: #00f5d4;
       z-index: 20;
       pointer-events: none;
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
     }
 
     /* 啟動遮罩 */
@@ -300,37 +334,48 @@
       border: 1.5px solid #38bdf8;
       border-radius: 12px;
       padding: 14px 20px;
-      max-width: 680px;
+      max-width: 720px;
       text-align: left;
       font-size: 14px;
       line-height: 1.6;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       color: #e2e8f0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px 20px;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
     }
 
     .rules-card strong {
       color: #ffbe0b;
     }
 
-    #start-btn {
+    .start-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .start-lvl-btn {
       background: linear-gradient(135deg, #00f5d4, #00bbf9);
       color: #030712;
       border: none;
-      border-radius: 8px;
-      padding: 14px 36px;
-      font-size: 18px;
+      border-radius: 10px;
+      padding: 13px 26px;
+      font-size: 17px;
       font-weight: 900;
-      letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(0, 245, 212, 0.6);
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.55);
       transition: transform 0.15s;
     }
 
-    #start-btn:active {
+    .start-lvl-btn.lvl2 {
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      color: #030712;
+      box-shadow: 0 0 22px rgba(255, 190, 11, 0.55);
+    }
+
+    .start-lvl-btn:active {
       transform: scale(0.95);
     }
 
@@ -359,16 +404,25 @@
     <video id="input-video" playsinline webkit-playsinline></video>
     <canvas id="game-canvas"></canvas>
 
-    <!-- 頂部計分與目標英文字母 -->
+    <!-- 頂部計分、關卡切換與目標英文字母 -->
     <div class="hud-top">
-      <div class="hud-box">
-        <span class="score-label">SCORE 戰績</span>
-        <span class="score-value" id="score-display">0</span>
+      <div class="hud-left-group">
+        <div class="hud-box">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="score-display">0</span>
+        </div>
+
+        <div class="level-switch">
+          <button type="button" class="lvl-btn active" id="btn-lvl-1">關卡1 (單手)</button>
+          <button type="button" class="lvl-btn" id="btn-lvl-2">關卡2 (雙手)</button>
+        </div>
       </div>
 
       <div class="target-box">
-        <span class="target-title">🎯 鎖定目標字母</span>
-        <span class="target-letter" id="target-display">--</span>
+        <span class="target-title" id="target-title-text">🎯 目標字母</span>
+        <div class="target-letters-wrap" id="target-display">
+          <span class="target-chip">--</span>
+        </div>
       </div>
 
       <button id="fullscreen-btn" type="button" aria-label="切換全螢幕">⛶ 全螢幕</button>
@@ -377,24 +431,27 @@
     <!-- 右側無限飛彈能源顯示 -->
     <div class="ammo-panel">
       <div class="ammo-title">無限彈藥</div>
-      <div class="missile-icon">🚀</div>
+      <div style="font-size:24px;">🚀</div>
       <div class="ammo-infinite">∞</div>
     </div>
 
     <!-- 左下角操作提示 -->
-    <div id="status-banner">🖐️ 距離螢幕約 200 公分：右手張開對準氣球 1.3 秒即刻發射</div>
+    <div id="status-banner">🖐️ 關卡 1：僅偵測右手張開，對準氣球 1.3 秒發射飛彈</div>
 
     <!-- 開始畫面 -->
     <div id="start-overlay">
-      <h1>🤖 科技電漿飛彈射擊戰</h1>
+      <h1>🤖 科技擬真飛彈射擊戰（雙關卡版）</h1>
       <div class="rules-card">
-        <div>🔤 <strong>英文靶心</strong>：鎖定上方目標英文字母 (A~Z)，擊中 <strong>+10分</strong>，誤射 <strong>-5分</strong>。</div>
-        <div>⚡ <strong>1.3秒極速鎖定</strong>：<strong>右手張開</strong>對準氣球停留 <strong>1.3秒</strong>，自動發射重型飛彈。</div>
-        <div>♾️ <strong>無限能源飛彈</strong>：內建高能反應爐，飛彈無限供應，無需手動裝填！</div>
-        <div>📏 <strong>200公分遠距偵測</strong>：已針對 2 公尺操作距離強化手勢感應與超大字體顯示。</div>
+        <div>1️⃣ <strong>關卡 1（右手單發）</strong>：系統僅偵測<strong>右手張開</strong>，鎖定題目指定的 <strong>1 個</strong>英文字母射擊。</div>
+        <div>2️⃣ <strong>關卡 2（雙手齊發）</strong>：題目指定 <strong>2 個</strong>英文字母，<strong>左、右手同時張開</strong>可雙管齊下鎖定射擊！</div>
+        <div>⚡ <strong>1.3秒快速鎖定</strong>：手掌張開停留在目標氣球 1.3 秒即刻發射擬真導彈（無限彈藥）。</div>
+        <div>📏 <strong>200公分遠距優化</strong>：擊中正確字母 <strong>+10分</strong>，誤射 <strong>-5分</strong>，支援全螢幕橫屏操作。</div>
       </div>
-      <button id="start-btn" type="button">啟動前鏡頭並進入戰場</button>
-      <div id="loading-text">正在啟動前鏡頭與 AI 遠距手勢追蹤系統，請稍候...</div>
+      <div class="start-actions">
+        <button id="start-btn-1" class="start-lvl-btn" type="button">🚀 進入關卡 1（右手模式）</button>
+        <button id="start-btn-2" class="start-lvl-btn lvl2" type="button">🔥 進入關卡 2（雙手雙目標）</button>
+      </div>
+      <div id="loading-text">正在啟動前鏡頭與 AI 雙手遠距追蹤系統，請稍候...</div>
     </div>
   </div>
 
@@ -405,8 +462,13 @@
     const ctx = canvas.getContext('2d');
     const scoreDisplay = document.getElementById('score-display');
     const targetDisplay = document.getElementById('target-display');
+    const targetTitleText = document.getElementById('target-title-text');
+    const statusBanner = document.getElementById('status-banner');
     const startOverlay = document.getElementById('start-overlay');
-    const startBtn = document.getElementById('start-btn');
+    const startBtn1 = document.getElementById('start-btn-1');
+    const startBtn2 = document.getElementById('start-btn-2');
+    const btnLvl1 = document.getElementById('btn-lvl-1');
+    const btnLvl2 = document.getElementById('btn-lvl-2');
     const loadingText = document.getElementById('loading-text');
     const fullscreenBtn = document.getElementById('fullscreen-btn');
 
@@ -475,10 +537,11 @@
       resizeCanvas();
     });
 
-    // ========== 遊戲狀態變數 ==========
+    // ========== 遊戲狀態與關卡變數 ==========
     const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    let currentLevel = 1; // 1: 單手單目標, 2: 雙手雙目標
     let score = 0;
-    let targetLetter = 'A';
+    let targetItems = []; // [{ letter: 'A', hit: false }, ...]
     let balloons = [];
     let missiles = [];
     let explosions = [];
@@ -489,16 +552,31 @@
     let screenShake = 0;
     let screenFlash = 0;
     let gridOffset = 0;
+    let isWaveSpawning = false;
 
-    // 手勢追蹤狀態（針對 200 公分距離優化）
-    let rightHandPos = null;
-    let smoothedRightHandPos = null;
-    let isRightHandOpen = false;
-    let hoveredBalloonId = null;
-    let hoverStartTime = 0;
-    const LOCK_DURATION = 1300; // 1.3 秒鎖定發射
+    // 雙手獨立追蹤狀態
+    const LOCK_DURATION = 1300; // 1.3 秒
+    const handsState = {
+      right: {
+        pos: null,
+        smoothed: null,
+        isOpen: false,
+        hoveredId: null,
+        hoverStart: 0,
+        color: '#00f5d4',
+        label: '右手'
+      },
+      left: {
+        pos: null,
+        smoothed: null,
+        isOpen: false,
+        hoveredId: null,
+        hoverStart: 0,
+        color: '#ffbe0b',
+        label: '左手'
+      }
+    };
 
-    // 科技霓虹能量氣球配色
     const BALLOON_COLORS = [
       { main: '#ff2a6d', glow: '#ff2a6d', highlight: '#ff8fab' },
       { main: '#05d9e8', glow: '#05d9e8', highlight: '#90f1ef' },
@@ -507,6 +585,30 @@
       { main: '#b5179e', glow: '#f72585', highlight: '#f383d9' },
       { main: '#3a86ff', glow: '#3a86ff', highlight: '#9bf6ff' }
     ];
+
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      btnLvl1.classList.toggle('active', lvl === 1);
+      btnLvl2.classList.toggle('active', lvl === 2);
+
+      // 切換到關卡 1 時立即清除左手狀態
+      if (lvl === 1) {
+        handsState.left.pos = null;
+        handsState.left.smoothed = null;
+        handsState.left.isOpen = false;
+        handsState.left.hoveredId = null;
+        targetTitleText.textContent = '🎯 關卡1 目標';
+        statusBanner.textContent = '🖐️ 關卡 1：僅偵測右手張開，對準目標氣球 1.3 秒發射';
+      } else {
+        targetTitleText.textContent = '🎯 關卡2 雙目標';
+        statusBanner.textContent = '🙌 關卡 2：左、右手同時張開，可雙手鎖定 2 個目標字母射擊！';
+      }
+
+      spawnWave();
+    }
+
+    btnLvl1.addEventListener('click', () => setLevel(1));
+    btnLvl2.addEventListener('click', () => setLevel(2));
 
     function resizeCanvas() {
       const prevW = canvas.width;
@@ -541,70 +643,65 @@
         const now = audioCtx.currentTime;
 
         if (type === 'launch') {
-          // 1. 重型推進器低頻衝擊
           const subOsc = audioCtx.createOscillator();
           const subGain = audioCtx.createGain();
           subOsc.type = 'sawtooth';
-          subOsc.frequency.setValueAtTime(160, now);
-          subOsc.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+          subOsc.frequency.setValueAtTime(165, now);
+          subOsc.frequency.exponentialRampToValueAtTime(42, now + 0.36);
           subGain.gain.setValueAtTime(0.45, now);
-          subGain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+          subGain.gain.exponentialRampToValueAtTime(0.01, now + 0.36);
           subOsc.connect(subGain);
           subGain.connect(audioCtx.destination);
           subOsc.start(now);
-          subOsc.stop(now + 0.38);
+          subOsc.stop(now + 0.36);
 
-          // 2. 高頻電漿嘯叫推進音
           const jetOsc = audioCtx.createOscillator();
           const jetGain = audioCtx.createGain();
           jetOsc.type = 'triangle';
-          jetOsc.frequency.setValueAtTime(320, now);
-          jetOsc.frequency.exponentialRampToValueAtTime(1250, now + 0.32);
+          jetOsc.frequency.setValueAtTime(340, now);
+          jetOsc.frequency.exponentialRampToValueAtTime(1280, now + 0.3);
           jetGain.gain.setValueAtTime(0.28, now);
-          jetGain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+          jetGain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
           jetOsc.connect(jetGain);
           jetGain.connect(audioCtx.destination);
           jetOsc.start(now);
-          jetOsc.stop(now + 0.32);
-        } else if (type === 'explosion' || type === 'hit' || type === 'wrong') {
-          // 1. 白噪音震盪爆炸波 (Explosion Noise Burst)
-          const bufferSize = audioCtx.sampleRate * 0.65;
+          jetOsc.stop(now + 0.3);
+        } else if (type === 'hit' || type === 'wrong') {
+          const bufferSize = audioCtx.sampleRate * 0.62;
           const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
           const output = noiseBuffer.getChannelData(0);
           for (let i = 0; i < bufferSize; i++) {
-            output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.18));
+            output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.17));
           }
           const whiteNoise = audioCtx.createBufferSource();
           whiteNoise.buffer = noiseBuffer;
 
           const filter = audioCtx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(950, now);
-          filter.frequency.exponentialRampToValueAtTime(95, now + 0.6);
+          filter.frequency.setValueAtTime(980, now);
+          filter.frequency.exponentialRampToValueAtTime(90, now + 0.58);
 
           const noiseGain = audioCtx.createGain();
           noiseGain.gain.setValueAtTime(0.65, now);
-          noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.65);
+          noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.62);
 
           whiteNoise.connect(filter);
           filter.connect(noiseGain);
           noiseGain.connect(audioCtx.destination);
           whiteNoise.start(now);
 
-          // 2. 超重低音震波 (Sub-Bass Boom)
           const boomOsc = audioCtx.createOscillator();
           const boomGain = audioCtx.createGain();
           boomOsc.type = 'sine';
-          boomOsc.frequency.setValueAtTime(135, now);
-          boomOsc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+          boomOsc.frequency.setValueAtTime(140, now);
+          boomOsc.frequency.exponentialRampToValueAtTime(28, now + 0.52);
           boomGain.gain.setValueAtTime(0.7, now);
-          boomGain.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+          boomGain.gain.exponentialRampToValueAtTime(0.01, now + 0.52);
           boomOsc.connect(boomGain);
           boomGain.connect(audioCtx.destination);
           boomOsc.start(now);
-          boomOsc.stop(now + 0.55);
+          boomOsc.stop(now + 0.52);
 
-          // 3. 命中或失誤提示音
           if (type === 'hit') {
             const chime = audioCtx.createOscillator();
             const chimeGain = audioCtx.createGain();
@@ -613,12 +710,12 @@
             chime.frequency.setValueAtTime(880, now + 0.18);
             chime.frequency.setValueAtTime(1174.66, now + 0.28);
             chimeGain.gain.setValueAtTime(0.28, now + 0.08);
-            chimeGain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+            chimeGain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
             chime.connect(chimeGain);
             chimeGain.connect(audioCtx.destination);
             chime.start(now + 0.08);
-            chime.stop(now + 0.5);
-          } else if (type === 'wrong') {
+            chime.stop(now + 0.48);
+          } else {
             const buzz = audioCtx.createOscillator();
             const buzzGain = audioCtx.createGain();
             buzz.type = 'sawtooth';
@@ -635,14 +732,19 @@
       } catch (err) {}
     }
 
-    // ========== 氣球與英文目標生成邏輯（針對 200 公分距離放大） ==========
+    // ========== 氣球與英文目標生成邏輯 ==========
     function randomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
+    function renderTargetHUD() {
+      targetDisplay.innerHTML = targetItems
+        .map(item => `<span class="target-chip ${item.hit ? 'hit' : ''}">${item.letter}</span>`)
+        .join('');
+    }
+
     function getBalloonBounds() {
-      // 加大氣球半徑，讓 200 公分外的玩家看清楚英文字母且更容易瞄準
-      const radius = Math.max(36, Math.min(canvas.width * 0.056, canvas.height * 0.125));
+      const radius = Math.max(35, Math.min(canvas.width * 0.055, canvas.height * 0.122));
       const minX = radius + 34;
       const maxX = Math.max(minX + 60, canvas.width - radius - 96);
       const minY = radius + 84;
@@ -693,17 +795,38 @@
     }
 
     function spawnWave() {
+      isWaveSpawning = false;
       balloons = [];
-      const count = 6;
+      targetItems = [];
+      const totalBalloons = currentLevel === 1 ? 6 : 7;
+      const targetCount = currentLevel === 1 ? 1 : 2;
       const usedLetters = new Set();
-      targetLetter = ALPHABET[randomInt(0, ALPHABET.length - 1)];
-      usedLetters.add(targetLetter);
-      targetDisplay.textContent = targetLetter;
 
-      const targetBalloon = createBalloon(targetLetter);
-      balloons.push(targetBalloon);
+      // 產生目標英文字母（關卡 1 為 1 個，關卡 2 為 2 個）
+      for (let t = 0; t < targetCount; t++) {
+        let letter;
+        do {
+          letter = ALPHABET[randomInt(0, ALPHABET.length - 1)];
+        } while (usedLetters.has(letter));
+        usedLetters.add(letter);
+        targetItems.push({ letter, hit: false });
 
-      for (let i = 1; i < count; i++) {
+        let candidate;
+        let attempts = 0;
+        do {
+          candidate = createBalloon(letter);
+          attempts++;
+        } while (
+          attempts < 40 &&
+          balloons.some(b => Math.hypot(b.x - candidate.x, b.y - candidate.y) < b.radius + candidate.radius + 18)
+        );
+        balloons.push(candidate);
+      }
+
+      renderTargetHUD();
+
+      // 產生干擾氣球
+      while (balloons.length < totalBalloons) {
         let letter;
         do {
           letter = ALPHABET[randomInt(0, ALPHABET.length - 1)];
@@ -735,15 +858,12 @@
     }
 
     function createExplosion(x, y, color) {
-      // 觸發畫面強烈震動與閃光
       screenShake = 18;
       screenFlash = 0.45;
 
-      // 多重衝擊波光環
       shockwaves.push({ x, y, radius: 12, maxRadius: 175, alpha: 1, color: '#ffffff', lineWidth: 8 });
       shockwaves.push({ x, y, radius: 8, maxRadius: 130, alpha: 0.9, color: color, lineWidth: 5 });
 
-      // 高密度火花碎片
       for (let i = 0; i < 42; i++) {
         const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.3;
         const speed = 3 + Math.random() * 9.5;
@@ -760,7 +880,7 @@
       }
     }
 
-    // ========== 發射重型電漿飛彈 ==========
+    // ========== 發射擬真飛彈 ==========
     function fireMissile(targetBalloon) {
       playSound('launch');
       robotRecoil = 14;
@@ -770,34 +890,34 @@
       const robotY = canvas.height - 48;
       robotAngle = Math.atan2(targetBalloon.y - robotY, targetBalloon.x - robotX);
 
-      // 砲口發射閃光粒子
-      for (let i = 0; i < 14; i++) {
-        const spread = robotAngle + (Math.random() - 0.5) * 0.8;
-        const spd = 3 + Math.random() * 6;
+      // 砲口發射火光與煙霧
+      for (let i = 0; i < 16; i++) {
+        const spread = robotAngle + (Math.random() - 0.5) * 0.85;
+        const spd = 3 + Math.random() * 6.5;
         explosions.push({
-          x: robotX + Math.cos(robotAngle) * 32,
-          y: robotY - 22 + Math.sin(robotAngle) * 32,
+          x: robotX + Math.cos(robotAngle) * 34,
+          y: robotY - 22 + Math.sin(robotAngle) * 34,
           vx: Math.cos(spread) * spd,
           vy: Math.sin(spread) * spd,
-          radius: 3 + Math.random() * 4,
-          color: '#00f5d4',
+          radius: 3.5 + Math.random() * 4.5,
+          color: i % 2 === 0 ? '#ffbe0b' : '#00f5d4',
           alpha: 1,
-          decay: 0.05
+          decay: 0.048
         });
       }
 
       missiles.push({
-        x: robotX + Math.cos(robotAngle) * 28,
-        y: robotY - 22 + Math.sin(robotAngle) * 28,
+        x: robotX + Math.cos(robotAngle) * 30,
+        y: robotY - 22 + Math.sin(robotAngle) * 30,
         targetId: targetBalloon.id,
         targetX: targetBalloon.x,
         targetY: targetBalloon.y,
-        speed: 23,
+        speed: 22,
         trail: []
       });
     }
 
-    // ========== 手勢狀態判斷（針對 200 公分遠距離寬鬆化） ==========
+    // ========== 手勢狀態判斷 ==========
     function detectHandGesture(landmarks) {
       const wrist = landmarks[0];
       const fingerTips = [8, 12, 16, 20];
@@ -807,58 +927,72 @@
       for (let i = 0; i < 4; i++) {
         const tipDist = Math.hypot(landmarks[fingerTips[i]].x - wrist.x, landmarks[fingerTips[i]].y - wrist.y);
         const pipDist = Math.hypot(landmarks[fingerPips[i]].x - wrist.x, landmarks[fingerPips[i]].y - wrist.y);
-        // 遠距離手部像素較小，門檻調為 1.05 確保張開動作高靈敏度辨識
         if (tipDist > pipDist * 1.05) {
           extendedCount++;
         }
       }
 
-      if (extendedCount >= 3) return 'OPEN';
-      return 'NEUTRAL';
+      return extendedCount >= 3 ? 'OPEN' : 'NEUTRAL';
     }
 
-    // ========== MediaPipe 結果回呼（僅追蹤右手張開） ==========
+    // ========== MediaPipe 結果回呼 ==========
     function onResults(results) {
-      rightHandPos = null;
-      isRightHandOpen = false;
+      let seenRight = false;
+      let seenLeft = false;
 
       if (results.multiHandLandmarks && results.multiHandedness) {
         for (let i = 0; i < results.multiHandLandmarks.length; i++) {
           const landmarks = results.multiHandLandmarks[i];
           const label = results.multiHandedness[i].label;
+          const palmX = (1 - landmarks[9].x) * canvas.width;
+          const palmY = landmarks[9].y * canvas.height;
+          const gesture = detectHandGesture(landmarks);
 
-          // 前鏡頭鏡像下 'Left' 標籤對應使用者的右手
+          // 前鏡頭鏡像下 'Left' 為使用者右手
           if (label === 'Left') {
-            const palmX = (1 - landmarks[9].x) * canvas.width;
-            const palmY = landmarks[9].y * canvas.height;
-            const gesture = detectHandGesture(landmarks);
-
-            rightHandPos = { x: palmX, y: palmY };
-            isRightHandOpen = (gesture === 'OPEN');
-
-            // 座標平滑濾波，消除 200 公分遠距離追蹤時的微幅抖動
-            if (!smoothedRightHandPos) {
-              smoothedRightHandPos = { x: palmX, y: palmY };
+            seenRight = true;
+            const h = handsState.right;
+            h.pos = { x: palmX, y: palmY };
+            h.isOpen = (gesture === 'OPEN');
+            if (!h.smoothed) {
+              h.smoothed = { x: palmX, y: palmY };
             } else {
-              smoothedRightHandPos.x += (palmX - smoothedRightHandPos.x) * 0.42;
-              smoothedRightHandPos.y += (palmY - smoothedRightHandPos.y) * 0.42;
+              h.smoothed.x += (palmX - h.smoothed.x) * 0.42;
+              h.smoothed.y += (palmY - h.smoothed.y) * 0.42;
             }
-            break;
+          } else if (label === 'Right' && currentLevel === 2) {
+            // 僅在關卡 2 啟用左手偵測
+            seenLeft = true;
+            const h = handsState.left;
+            h.pos = { x: palmX, y: palmY };
+            h.isOpen = (gesture === 'OPEN');
+            if (!h.smoothed) {
+              h.smoothed = { x: palmX, y: palmY };
+            } else {
+              h.smoothed.x += (palmX - h.smoothed.x) * 0.42;
+              h.smoothed.y += (palmY - h.smoothed.y) * 0.42;
+            }
           }
         }
       }
 
-      if (!rightHandPos) {
-        smoothedRightHandPos = null;
+      if (!seenRight) {
+        handsState.right.pos = null;
+        handsState.right.smoothed = null;
+        handsState.right.isOpen = false;
+      }
+      if (!seenLeft || currentLevel === 1) {
+        handsState.left.pos = null;
+        handsState.left.smoothed = null;
+        handsState.left.isOpen = false;
       }
     }
 
-    // ========== 繪製科技感動態背景網格與雷達 ==========
+    // ========== 繪製科技感背景 ==========
     function drawSciFiBackground() {
       gridOffset = (gridOffset + 0.6) % 48;
 
       ctx.save();
-      // 科技賽博網格線
       ctx.strokeStyle = 'rgba(0, 245, 212, 0.08)';
       ctx.lineWidth = 1;
 
@@ -875,7 +1009,6 @@
         ctx.stroke();
       }
 
-      // 底部雷達同心圓弧線
       const rx = canvas.width / 2;
       const ry = canvas.height - 44;
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
@@ -888,7 +1021,7 @@
       ctx.restore();
     }
 
-    // ========== 繪製未來科技感機器人砲塔 ==========
+    // ========== 繪製科技機器人砲塔 ==========
     function drawRobot() {
       const rx = canvas.width / 2;
       const ry = canvas.height - 44;
@@ -896,8 +1029,6 @@
 
       ctx.save();
       ctx.translate(rx, ry);
-
-      // 能量底座光暈
       ctx.shadowColor = '#00f5d4';
       ctx.shadowBlur = 16;
 
@@ -910,7 +1041,7 @@
       ctx.fill();
       ctx.stroke();
 
-      // 機器人裝甲胸甲
+      // 機器人胸甲
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#38bdf8';
       ctx.beginPath();
@@ -918,13 +1049,13 @@
       ctx.fill();
       ctx.stroke();
 
-      // 無限能源反應爐核心
-      ctx.fillStyle = '#00f5d4';
+      // 反應爐核心（關卡2為雙核心光環）
+      ctx.fillStyle = currentLevel === 2 ? '#ffbe0b' : '#00f5d4';
       ctx.beginPath();
       ctx.arc(0, -2, 11, 0, Math.PI * 2);
       ctx.fill();
 
-      // 雙管電漿飛彈發射器（帶後座力動畫）
+      // 雙管導彈發射器
       ctx.save();
       ctx.translate(0, -22);
       ctx.rotate(robotAngle + Math.PI / 2);
@@ -934,16 +1065,15 @@
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(-13, -40, 26, 40, 6);
+      ctx.roundRect(-14, -40, 28, 40, 6);
       ctx.fill();
       ctx.stroke();
 
-      // 砲口發光導軌
       ctx.fillStyle = '#ffbe0b';
-      ctx.fillRect(-4, -42, 8, 14);
+      ctx.fillRect(-5, -42, 10, 14);
       ctx.restore();
 
-      // 科技感戰術頭盔
+      // 戰術頭盔
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = '#00f5d4';
       ctx.beginPath();
@@ -951,31 +1081,20 @@
       ctx.fill();
       ctx.stroke();
 
-      // 賽博發光護目鏡
       ctx.fillStyle = '#00f5d4';
       ctx.fillRect(-16, -41, 32, 7);
 
       ctx.restore();
     }
 
-    // ========== 繪製科技能量氣球與英文字母 ==========
+    // ========== 繪製氣球與處理單手/雙手鎖定 ==========
     function drawBalloons(now) {
-      let currentHoverId = null;
-
       balloons.forEach(b => {
         b.phase += b.speed;
         b.x = b.baseX + Math.sin(b.phase) * 9;
         b.y = b.baseY + Math.cos(b.phase * 1.3) * 6;
 
-        // 200 公分遠距離加大鎖定感應半徑 (+28px)
-        if (smoothedRightHandPos && isRightHandOpen) {
-          const dist = Math.hypot(smoothedRightHandPos.x - b.x, smoothedRightHandPos.y - b.y);
-          if (dist <= b.radius + 28) {
-            currentHoverId = b.id;
-          }
-        }
-
-        // 能量牽引光束（取代傳統繩子）
+        // 能量牽引光束
         ctx.save();
         ctx.strokeStyle = b.color.glow;
         ctx.globalAlpha = 0.45;
@@ -999,14 +1118,14 @@
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
 
-        // 科技全息光澤
+        // 高光
         ctx.shadowBlur = 0;
         ctx.beginPath();
         ctx.ellipse(b.x - b.radius * 0.32, b.y - b.radius * 0.35, b.radius * 0.16, b.radius * 0.3, -0.4, 0, Math.PI * 2);
         ctx.fillStyle = b.color.highlight;
         ctx.fill();
 
-        // 超大高對比英文字母（確保 200 公分外清晰可見）
+        // 超大英文字母
         ctx.fillStyle = '#ffffff';
         ctx.font = `900 ${Math.round(b.radius * 0.85)}px "Orbitron", "Arial Black", sans-serif`;
         ctx.textAlign = 'center';
@@ -1017,57 +1136,227 @@
         ctx.restore();
       });
 
-      // 1.3 秒雷射鎖定進度環
-      if (currentHoverId !== null) {
-        if (hoveredBalloonId !== currentHoverId) {
-          hoveredBalloonId = currentHoverId;
-          hoverStartTime = now;
-        }
-        const targetB = balloons.find(b => b.id === hoveredBalloonId);
-        if (targetB) {
-          const elapsed = now - hoverStartTime;
-          const progress = Math.min(1, elapsed / LOCK_DURATION);
+      // 依關卡決定要處理的手部列表（關卡 1 僅右手，關卡 2 右手 + 左手）
+      const activeKeys = currentLevel === 1 ? ['right'] : ['right', 'left'];
 
-          const robotX = canvas.width / 2;
-          const robotY = canvas.height - 48;
-          robotAngle = Math.atan2(targetB.y - robotY, targetB.x - robotX);
+      activeKeys.forEach((key, idx) => {
+        const hand = handsState[key];
+        let foundId = null;
 
-          // 繪製機器人到氣球的雷射瞄準輔助線
-          ctx.save();
-          ctx.strokeStyle = `rgba(255, 190, 11, ${0.25 + progress * 0.55})`;
-          ctx.lineWidth = 2 + progress * 2;
-          ctx.setLineDash([8, 6]);
-          ctx.beginPath();
-          ctx.moveTo(robotX, robotY - 22);
-          ctx.lineTo(targetB.x, targetB.y);
-          ctx.stroke();
-          ctx.restore();
-
-          // 繪製金色科技鎖定圓環
-          ctx.save();
-          ctx.shadowColor = '#ffbe0b';
-          ctx.shadowBlur = 15;
-          ctx.beginPath();
-          ctx.arc(targetB.x, targetB.y, targetB.radius + 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-          ctx.strokeStyle = '#ffbe0b';
-          ctx.lineWidth = 7;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-          ctx.restore();
-
-          if (progress >= 1) {
-            fireMissile(targetB);
-            hoveredBalloonId = null;
-            hoverStartTime = 0;
+        if (hand.smoothed && hand.isOpen) {
+          for (const b of balloons) {
+            const dist = Math.hypot(hand.smoothed.x - b.x, hand.smoothed.y - b.y);
+            if (dist <= b.radius + 28) {
+              foundId = b.id;
+              break;
+            }
           }
         }
-      } else {
-        hoveredBalloonId = null;
-        hoverStartTime = 0;
-      }
+
+        if (foundId !== null) {
+          if (hand.hoveredId !== foundId) {
+            hand.hoveredId = foundId;
+            hand.hoverStart = now;
+          }
+          const targetB = balloons.find(b => b.id === hand.hoveredId);
+          if (targetB) {
+            const elapsed = now - hand.hoverStart;
+            const progress = Math.min(1, elapsed / LOCK_DURATION);
+
+            const robotX = canvas.width / 2;
+            const robotY = canvas.height - 48;
+            robotAngle = Math.atan2(targetB.y - robotY, targetB.x - robotX);
+
+            // 雷射瞄準輔助線
+            ctx.save();
+            ctx.strokeStyle = hand.color;
+            ctx.globalAlpha = 0.35 + progress * 0.55;
+            ctx.lineWidth = 2.2 + progress * 1.8;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.moveTo(robotX, robotY - 22);
+            ctx.lineTo(targetB.x, targetB.y);
+            ctx.stroke();
+            ctx.restore();
+
+            // 鎖定進度圓環（若雙手同時瞄準同一顆，第二隻手圓環稍微外擴避免重疊）
+            const ringRadius = targetB.radius + 11 + idx * 8;
+            ctx.save();
+            ctx.shadowColor = hand.color;
+            ctx.shadowBlur = 15;
+            ctx.beginPath();
+            ctx.arc(targetB.x, targetB.y, ringRadius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+            ctx.strokeStyle = hand.color;
+            ctx.lineWidth = 6.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            if (progress >= 1) {
+              fireMissile(targetB);
+              hand.hoveredId = null;
+              hand.hoverStart = 0;
+            }
+          }
+        } else {
+          hand.hoveredId = null;
+          hand.hoverStart = 0;
+        }
+      });
     }
 
-    // ========== 更新與繪製重型電漿飛彈 ==========
+    // ========== 繪製擬真立體導彈（金屬漸層、陰影線條、彈頭、氣動尾翼、噴射尾焰） ==========
+    function drawRealisticMissile(m, angle) {
+      // 1. 繪製高溫噴射煙霧與尾焰軌跡
+      m.trail.forEach((pt, idx) => {
+        const ratio = idx / m.trail.length;
+        // 外層白灰排煙
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, (1 - ratio * 0.4) * 11, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(203, 213, 225, ${ratio * 0.28})`;
+        ctx.fill();
+
+        // 內層橘黃高溫噴焰
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, ratio * 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = idx > m.trail.length - 5
+          ? `rgba(255, 255, 255, ${ratio * 0.95})`
+          : `rgba(255, 140, 0, ${ratio * 0.85})`;
+        ctx.fill();
+      });
+
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.rotate(angle);
+
+      // 飛彈整體投射陰影（增加立體空間感）
+      ctx.save();
+      ctx.translate(4, 10);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(30, 0);
+      ctx.lineTo(14, -7);
+      ctx.lineTo(-24, -7);
+      ctx.lineTo(-28, -14);
+      ctx.lineTo(-24, 14);
+      ctx.lineTo(-24, 7);
+      ctx.lineTo(14, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 2. 引擎噴嘴與動態火焰錐
+      const flameLen = 18 + Math.random() * 12;
+      const flameGrad = ctx.createLinearGradient(-24, 0, -24 - flameLen, 0);
+      flameGrad.addColorStop(0, '#ffffff');
+      flameGrad.addColorStop(0.35, '#ffbe0b');
+      flameGrad.addColorStop(0.75, '#fb5607');
+      flameGrad.addColorStop(1, 'rgba(255, 42, 109, 0)');
+
+      ctx.fillStyle = flameGrad;
+      ctx.beginPath();
+      ctx.moveTo(-24, -5);
+      ctx.lineTo(-24 - flameLen, 0);
+      ctx.lineTo(-24, 5);
+      ctx.closePath();
+      ctx.fill();
+
+      // 金屬噴嘴環
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(-26, -5.5, 5, 11);
+      ctx.strokeRect(-26, -5.5, 5, 11);
+
+      // 3. 上下氣動尾翼（帶金屬斜面明暗）
+      // 上尾翼
+      ctx.fillStyle = '#991b1b';
+      ctx.strokeStyle = '#450a0a';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-12, -7);
+      ctx.lineTo(-25, -17);
+      ctx.lineTo(-28, -17);
+      ctx.lineTo(-23, -7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 下尾翼
+      ctx.fillStyle = '#7f1d1d';
+      ctx.beginPath();
+      ctx.moveTo(-12, 7);
+      ctx.lineTo(-25, 17);
+      ctx.lineTo(-28, 17);
+      ctx.lineTo(-23, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 中央水平穩定翼
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-22, -1.5, 12, 3);
+
+      // 4. 圓柱形金屬彈身（上亮下暗圓柱體立體漸層）
+      const bodyGrad = ctx.createLinearGradient(0, -7.5, 0, 7.5);
+      bodyGrad.addColorStop(0, '#94a3b8');
+      bodyGrad.addColorStop(0.28, '#ffffff'); // 頂部金屬高光帶
+      bodyGrad.addColorStop(0.55, '#cbd5e1');
+      bodyGrad.addColorStop(0.85, '#475569'); // 底部陰影面
+      bodyGrad.addColorStop(1, '#1e293b');
+
+      ctx.fillStyle = bodyGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.rect(-22, -7.5, 36, 15);
+      ctx.fill();
+      ctx.stroke();
+
+      // 彈身裝甲接縫線與戰術識別環
+      ctx.fillStyle = '#ffbe0b';
+      ctx.fillRect(4, -7.2, 4, 14.4);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-10, -7.2, 3.5, 14.4);
+
+      // 裝甲板鉚釘刻線
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-3, -7); ctx.lineTo(-3, 7);
+      ctx.moveTo(-16, -7); ctx.lineTo(-16, 7);
+      ctx.stroke();
+
+      // 5. 流線型錐形雷達彈頭（帶立體高光與陰影）
+      const noseGrad = ctx.createLinearGradient(0, -7.5, 0, 7.5);
+      noseGrad.addColorStop(0, '#ef4444');
+      noseGrad.addColorStop(0.3, '#fca5a5'); // 彈頭高光
+      noseGrad.addColorStop(0.65, '#dc2626');
+      noseGrad.addColorStop(1, '#7f1d1d');   // 彈頭底影
+
+      ctx.fillStyle = noseGrad;
+      ctx.strokeStyle = '#450a0a';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(14, -7.5);
+      ctx.quadraticCurveTo(24, -4, 32, 0);
+      ctx.quadraticCurveTo(24, 4, 14, 7.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 彈頭金屬尖端探針
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(31, 0);
+      ctx.lineTo(36, 0);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // ========== 更新與繪製飛彈 ==========
     function updateAndDrawMissiles() {
       for (let i = missiles.length - 1; i >= 0; i--) {
         const m = missiles[i];
@@ -1082,8 +1371,8 @@
         const dist = Math.hypot(dx, dy);
         const angle = Math.atan2(dy, dx);
 
-        m.trail.push({ x: m.x, y: m.y });
-        if (m.trail.length > 14) m.trail.shift();
+        m.trail.push({ x: m.x - Math.cos(angle) * 24, y: m.y - Math.sin(angle) * 24 });
+        if (m.trail.length > 15) m.trail.shift();
 
         if (dist <= m.speed + 14) {
           missiles.splice(i, 1);
@@ -1092,12 +1381,23 @@
             const idx = balloons.findIndex(b => b.id === targetB.id);
             if (idx !== -1) balloons.splice(idx, 1);
 
-            if (targetB.letter === targetLetter) {
+            // 檢查是否擊中題目中尚未擊破的目標字母
+            const matchedTarget = targetItems.find(t => t.letter === targetB.letter && !t.hit);
+
+            if (matchedTarget) {
+              matchedTarget.hit = true;
+              renderTargetHUD();
               score += 10;
               scoreDisplay.textContent = score;
               playSound('hit');
-              addFloatingText(targetB.x, targetB.y, '+10 分！精準命中！', '#00f5d4');
-              setTimeout(spawnWave, 420);
+              addFloatingText(targetB.x, targetB.y, `+10 分！命中 ${targetB.letter}！`, '#00f5d4');
+
+              // 檢查本波所有目標字母是否皆已擊破
+              const allCleared = targetItems.every(t => t.hit);
+              if (allCleared && !isWaveSpawning) {
+                isWaveSpawning = true;
+                setTimeout(spawnWave, 480);
+              }
             } else {
               score -= 5;
               scoreDisplay.textContent = score;
@@ -1111,47 +1411,12 @@
         m.x += Math.cos(angle) * m.speed;
         m.y += Math.sin(angle) * m.speed;
 
-        // 熾熱電漿尾焰軌跡
-        m.trail.forEach((pt, idx) => {
-          const ratio = idx / m.trail.length;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, ratio * 9, 0, Math.PI * 2);
-          ctx.fillStyle = idx % 2 === 0
-            ? `rgba(0, 245, 212, ${ratio * 0.85})`
-            : `rgba(255, 190, 11, ${ratio * 0.9})`;
-          ctx.fill();
-        });
-
-        // 飛彈本體（放大並增加發光外框）
-        ctx.save();
-        ctx.translate(m.x, m.y);
-        ctx.rotate(angle);
-        ctx.shadowColor = '#00f5d4';
-        ctx.shadowBlur = 14;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(22, 0);
-        ctx.lineTo(-12, -8);
-        ctx.lineTo(-7, 0);
-        ctx.lineTo(-12, 8);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#ff2a6d';
-        ctx.beginPath();
-        ctx.moveTo(22, 0);
-        ctx.lineTo(8, -4.5);
-        ctx.lineTo(8, 4.5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+        drawRealisticMissile(m, angle);
       }
     }
 
-    // ========== 繪製震撼爆炸粒子、衝擊波與浮動分數 ==========
+    // ========== 繪製爆炸粒子、衝擊波與浮動分數 ==========
     function updateAndDrawEffects() {
-      // 衝擊波光環
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
         sw.radius += (sw.maxRadius - sw.radius) * 0.16;
@@ -1170,7 +1435,6 @@
         ctx.restore();
       }
 
-      // 爆炸火花粒子
       for (let i = explosions.length - 1; i >= 0; i--) {
         const p = explosions[i];
         p.x += p.vx;
@@ -1193,7 +1457,6 @@
         ctx.restore();
       }
 
-      // 浮動戰績文字
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
         ft.y += ft.vy;
@@ -1214,14 +1477,21 @@
       }
     }
 
-    // ========== 繪製科技感右手戰術準星 ==========
+    // ========== 繪製單手 / 雙手戰術準星 ==========
     function drawHandCursors() {
-      if (smoothedRightHandPos) {
-        const { x, y } = smoothedRightHandPos;
+      const activeKeys = currentLevel === 1 ? ['right'] : ['right', 'left'];
+
+      activeKeys.forEach(key => {
+        const hand = handsState[key];
+        if (!hand.smoothed) return;
+
+        const { x, y } = hand.smoothed;
+        const activeColor = hand.isOpen ? hand.color : '#94a3b8';
+
         ctx.save();
-        ctx.shadowColor = isRightHandOpen ? '#00f5d4' : '#94a3b8';
+        ctx.shadowColor = activeColor;
         ctx.shadowBlur = 12;
-        ctx.strokeStyle = isRightHandOpen ? '#00f5d4' : '#94a3b8';
+        ctx.strokeStyle = activeColor;
         ctx.lineWidth = 3.5;
 
         // 外環準星
@@ -1238,19 +1508,22 @@
         ctx.moveTo(x, y + 32); ctx.lineTo(x, y + 32 - tick);
         ctx.stroke();
 
-        ctx.fillStyle = isRightHandOpen ? '#00f5d4' : '#cbd5e1';
+        ctx.fillStyle = activeColor;
         ctx.font = '800 15px "PingFang TC", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(isRightHandOpen ? '⚡ 鎖定中' : '請張開右手', x, y + 46);
+        ctx.fillText(
+          hand.isOpen ? `⚡ ${hand.label}鎖定中` : `請張開${hand.label}`,
+          x,
+          y + 46
+        );
         ctx.restore();
-      }
+      });
     }
 
     // ========== 主遊戲迴圈 ==========
     function gameLoop(now) {
       ctx.save();
 
-      // 爆炸震動位移效果
       if (screenShake > 0.5) {
         const dx = (Math.random() - 0.5) * screenShake * 1.6;
         const dy = (Math.random() - 0.5) * screenShake * 1.6;
@@ -1262,7 +1535,6 @@
 
       ctx.clearRect(-30, -30, canvas.width + 60, canvas.height + 60);
 
-      // 鏡像前鏡頭實景融合（科技藍濾鏡感）
       if (videoElement.readyState >= 2 && videoElement.videoWidth > 0) {
         ctx.save();
         ctx.globalAlpha = 0.22;
@@ -1296,7 +1568,6 @@
       updateAndDrawEffects();
       drawHandCursors();
 
-      // 爆炸瞬間白光閃爍疊加
       if (screenFlash > 0.01) {
         ctx.fillStyle = `rgba(255, 255, 255, ${screenFlash})`;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1307,9 +1578,10 @@
       requestAnimationFrame(gameLoop);
     }
 
-    // ========== 啟動相機與 MediaPipe（高解析度以支援 200 公分遠距離手部辨識） ==========
-    async function initGame() {
-      startBtn.disabled = true;
+    // ========== 啟動相機與 MediaPipe ==========
+    async function initGame(selectedLevel) {
+      startBtn1.disabled = true;
+      startBtn2.disabled = true;
       loadingText.style.display = 'block';
       ensureAudio();
       lockLandscapeOrientation();
@@ -1319,7 +1591,6 @@
           locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
         });
 
-        // 降低偵測門檻並使用完整複雜度模型，提升 200 公分外的小手部辨識率
         hands.setOptions({
           maxNumHands: 2,
           modelComplexity: 1,
@@ -1329,7 +1600,6 @@
 
         hands.onResults(onResults);
 
-        // 提高攝影機擷取解析度至 1280x720，確保 2 公尺遠距離手部關節清晰
         const camera = new Camera(videoElement, {
           onFrame: async () => {
             await hands.send({ image: videoElement });
@@ -1343,15 +1613,17 @@
 
         startOverlay.style.display = 'none';
         resizeCanvas();
-        spawnWave();
+        setLevel(selectedLevel);
         requestAnimationFrame(gameLoop);
       } catch (error) {
         loadingText.textContent = '❌ 無法啟動前鏡頭，請確認已允許瀏覽器相機權限並使用 HTTPS 網址。';
-        startBtn.disabled = false;
+        startBtn1.disabled = false;
+        startBtn2.disabled = false;
       }
     }
 
-    startBtn.addEventListener('click', initGame);
+    startBtn1.addEventListener('click', () => initGame(1));
+    startBtn2.addEventListener('click', () => initGame(2));
   </script>
 </body>
 </html>
