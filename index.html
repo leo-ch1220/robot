@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>機器人飛彈射擊大挑戰</title>
+  <title>機器人電漿飛彈射擊戰（科技橫屏版）</title>
   <!-- MediaPipe Hands -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
@@ -21,9 +21,9 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0b132b;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      color: #ffffff;
+      background-color: #030712;
+      font-family: "Orbitron", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: #e0fbfc;
     }
 
     #game-container {
@@ -32,10 +32,10 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at center, #1c2541 0%, #0b132b 100%);
+      background: radial-gradient(circle at 50% 45%, #0a192f 0%, #030712 100%);
     }
 
-    /* CSS 滿版全螢幕備援（確保 iOS Safari 或內嵌視窗 100% 有效） */
+    /* CSS 滿版全螢幕備援 */
     #game-container.pseudo-fullscreen {
       position: fixed !important;
       top: 0 !important;
@@ -59,12 +59,74 @@
       display: block;
     }
 
-    /* 頂部資訊欄 */
+    /* 科技感四角戰術邊框裝飾 */
+    .hud-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: #00f5d4;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0.75;
+    }
+    .corner-tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+    .corner-tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; }
+    .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; }
+    .corner-br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+    /* 直立畫面提醒遮罩 */
+    #rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.97);
+      z-index: 100000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .phone-icon {
+      font-size: 68px;
+      margin-bottom: 16px;
+      animation: rotatePhone 1.8s infinite ease-in-out;
+    }
+
+    @keyframes rotatePhone {
+      0%, 20% { transform: rotate(0deg); }
+      50%, 80% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    #rotate-overlay h2 {
+      font-size: 24px;
+      color: #00f5d4;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    #rotate-overlay p {
+      font-size: 16px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 360px;
+    }
+
+    @media screen and (orientation: portrait) {
+      #rotate-overlay {
+        display: flex;
+      }
+    }
+
+    /* 頂部科技 HUD（加大字級適應 200 公分觀看距離） */
     .hud-top {
       position: absolute;
       top: 12px;
-      left: 12px;
-      right: 12px;
+      left: 18px;
+      right: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -73,35 +135,41 @@
     }
 
     .hud-box {
-      background: rgba(11, 19, 43, 0.78);
-      border: 2px solid #5bc0be;
-      border-radius: 14px;
-      padding: 8px 14px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      background: rgba(6, 18, 36, 0.85);
+      border: 2px solid #00f5d4;
+      border-radius: 10px;
+      padding: 8px 18px;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.3), inset 0 0 10px rgba(0, 245, 212, 0.15);
       pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .score-label {
-      font-size: 12px;
-      color: #6fffe9;
+      font-size: 16px;
+      color: #00f5d4;
+      font-weight: 800;
       letter-spacing: 1px;
     }
 
     .score-value {
-      font-size: 24px;
-      font-weight: 800;
+      font-size: 32px;
+      font-weight: 900;
       color: #ffffff;
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
     }
 
     .target-box {
-      background: rgba(255, 183, 3, 0.92);
-      border: 3px solid #ffffff;
-      border-radius: 18px;
-      padding: 6px 20px;
-      text-align: center;
-      box-shadow: 0 0 20px rgba(255, 183, 3, 0.7);
-      animation: pulseTarget 1.5s infinite ease-in-out;
+      background: linear-gradient(135deg, rgba(14, 30, 56, 0.95), rgba(5, 15, 30, 0.95));
+      border: 3px solid #ffbe0b;
+      border-radius: 14px;
+      padding: 6px 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 0 24px rgba(255, 190, 11, 0.65), inset 0 0 12px rgba(255, 190, 11, 0.25);
+      animation: pulseTarget 1.4s infinite ease-in-out;
     }
 
     @keyframes pulseTarget {
@@ -110,156 +178,138 @@
     }
 
     .target-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #1d1e2c;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffbe0b;
+      letter-spacing: 1px;
     }
 
-    .target-number {
-      font-size: 32px;
+    .target-letter {
+      font-size: 44px;
       font-weight: 900;
-      color: #0b132b;
-      line-height: 1.1;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 0 14px #ffbe0b, 0 0 28px #ff9f1c;
     }
 
     /* 全螢幕按鈕 */
     #fullscreen-btn {
-      background: rgba(91, 192, 190, 0.9);
-      color: #0b132b;
-      border: 2px solid #ffffff;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
+      background: rgba(0, 245, 212, 0.18);
+      color: #00f5d4;
+      border: 2px solid #00f5d4;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       pointer-events: auto;
       touch-action: manipulation;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-      transition: transform 0.15s, background 0.2s;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.35);
+      transition: all 0.15s;
     }
 
     #fullscreen-btn:active {
       transform: scale(0.94);
+      background: rgba(0, 245, 212, 0.35);
     }
 
-    /* 右側剩餘子彈區 */
+    /* 右側無限彈藥能源核心面板 */
     .ammo-panel {
       position: absolute;
-      right: 12px;
-      top: 50%;
+      right: 16px;
+      top: 54%;
       transform: translateY(-50%);
-      background: rgba(11, 19, 43, 0.82);
-      border: 2px solid #ff9f1c;
-      border-radius: 16px;
+      background: rgba(6, 18, 36, 0.85);
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
       padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       z-index: 20;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
 
     .ammo-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffbf69;
-      writing-mode: horizontal-tb;
-      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #7dd3fc;
+      letter-spacing: 1px;
     }
 
-    .ammo-count-text {
-      font-size: 18px;
+    .ammo-infinite {
+      font-size: 32px;
       font-weight: 900;
-      color: #ffffff;
-    }
-
-    .missile-slots {
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 6px;
+      color: #00f5d4;
+      line-height: 1;
+      text-shadow: 0 0 12px #00f5d4;
     }
 
     .missile-icon {
-      width: 26px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      transition: all 0.25s ease;
+      font-size: 24px;
+      animation: floatMissile 1.5s infinite ease-in-out;
     }
 
-    .missile-icon.empty {
-      opacity: 0.2;
-      filter: grayscale(100%);
-      transform: scale(0.85);
+    @keyframes floatMissile {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
-    /* 狀態提示橫幅 */
+    /* 左下角科技提示橫幅 */
     #status-banner {
       position: absolute;
-      bottom: 135px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(11, 19, 43, 0.85);
-      border: 1.5px solid #6fffe9;
-      border-radius: 20px;
-      padding: 8px 18px;
-      font-size: 14px;
+      bottom: 14px;
+      left: 18px;
+      background: rgba(6, 18, 36, 0.88);
+      border: 1.5px solid #00f5d4;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 15px;
       font-weight: 700;
-      color: #6fffe9;
+      color: #00f5d4;
       z-index: 20;
-      text-align: center;
-      white-space: nowrap;
       pointer-events: none;
-    }
-
-    #status-banner.warning {
-      border-color: #ff595e;
-      color: #ffca3a;
-      background: rgba(130, 15, 25, 0.9);
-      animation: shake 0.4s infinite;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(-50%) rotate(0deg); }
-      25% { transform: translateX(-52%) rotate(-1deg); }
-      75% { transform: translateX(-48%) rotate(1deg); }
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
     }
 
     /* 啟動遮罩 */
     #start-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(11, 19, 43, 0.94);
+      background: radial-gradient(circle at center, rgba(10, 25, 47, 0.96) 0%, rgba(3, 7, 18, 0.98) 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px;
+      padding: 16px 24px;
       z-index: 50;
       text-align: center;
     }
 
     #start-overlay h1 {
       font-size: 28px;
-      color: #6fffe9;
-      margin-bottom: 14px;
-      text-shadow: 0 0 12px rgba(111, 255, 233, 0.5);
+      color: #00f5d4;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 16px rgba(0, 245, 212, 0.75);
     }
 
     .rules-card {
-      background: rgba(28, 37, 65, 0.9);
-      border: 1px solid #5bc0be;
-      border-radius: 16px;
-      padding: 16px 20px;
-      max-width: 420px;
+      background: rgba(15, 32, 60, 0.88);
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 14px 20px;
+      max-width: 680px;
       text-align: left;
       font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 22px;
-      color: #e0fbfc;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
     }
 
     .rules-card strong {
@@ -267,15 +317,16 @@
     }
 
     #start-btn {
-      background: linear-gradient(135deg, #06d6a0, #118ab2);
-      color: #ffffff;
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #030712;
       border: none;
-      border-radius: 30px;
-      padding: 14px 34px;
+      border-radius: 8px;
+      padding: 14px 36px;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(6, 214, 160, 0.45);
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.6);
       transition: transform 0.15s;
     }
 
@@ -284,60 +335,66 @@
     }
 
     #loading-text {
-      margin-top: 14px;
+      margin-top: 10px;
       font-size: 14px;
-      color: #ffd166;
+      color: #ffbe0b;
       display: none;
     }
   </style>
 </head>
 <body>
+  <!-- 直立時顯示旋轉手機提示 -->
+  <div id="rotate-overlay">
+    <div class="phone-icon">📱</div>
+    <h2>請將裝置切換為橫屏模式</h2>
+    <p>請開啟螢幕「自動旋轉」並將手機橫放，以啟動遠距離科技射擊視角！</p>
+  </div>
+
   <div id="game-container">
+    <div class="hud-corner corner-tl"></div>
+    <div class="hud-corner corner-tr"></div>
+    <div class="hud-corner corner-bl"></div>
+    <div class="hud-corner corner-br"></div>
+
     <video id="input-video" playsinline webkit-playsinline></video>
     <canvas id="game-canvas"></canvas>
 
-    <!-- 頂部計分與目標 -->
+    <!-- 頂部計分與目標英文字母 -->
     <div class="hud-top">
       <div class="hud-box">
-        <div class="score-label">目前分數</div>
-        <div class="score-value" id="score-display">0</div>
+        <span class="score-label">SCORE 戰績</span>
+        <span class="score-value" id="score-display">0</span>
       </div>
 
       <div class="target-box">
-        <div class="target-title">🎯 目標氣球數字</div>
-        <div class="target-number" id="target-display">--</div>
+        <span class="target-title">🎯 鎖定目標字母</span>
+        <span class="target-letter" id="target-display">--</span>
       </div>
 
       <button id="fullscreen-btn" type="button" aria-label="切換全螢幕">⛶ 全螢幕</button>
     </div>
 
-    <!-- 右側剩餘飛彈 -->
+    <!-- 右側無限飛彈能源顯示 -->
     <div class="ammo-panel">
-      <div class="ammo-title">剩餘飛彈</div>
-      <div class="ammo-count-text" id="ammo-text">5 / 5</div>
-      <div class="missile-slots" id="missile-slots">
-        <div class="missile-icon">🚀</div>
-        <div class="missile-icon">🚀</div>
-        <div class="missile-icon">🚀</div>
-        <div class="missile-icon">🚀</div>
-        <div class="missile-icon">🚀</div>
-      </div>
+      <div class="ammo-title">無限彈藥</div>
+      <div class="missile-icon">🚀</div>
+      <div class="ammo-infinite">∞</div>
     </div>
 
-    <!-- 底部操作提示 -->
-    <div id="status-banner">右手張開停留目標氣球 1.5 秒發射飛彈</div>
+    <!-- 左下角操作提示 -->
+    <div id="status-banner">🖐️ 距離螢幕約 200 公分：右手張開對準氣球 1.3 秒即刻發射</div>
 
     <!-- 開始畫面 -->
     <div id="start-overlay">
-      <h1>🤖 機器人飛彈射擊戰</h1>
+      <h1>🤖 科技電漿飛彈射擊戰</h1>
       <div class="rules-card">
-        <div>🎈 <strong>目標數字</strong>：上方顯示目標數字 (1~99)，射對 <strong>+10分</strong>，射錯 <strong>-5分</strong>。</div>
-        <div>🖐️ <strong>發射飛彈</strong>：<strong>右手張開</strong>停留在氣球上 <strong>1.5秒</strong>，集滿能量自動發射。</div>
-        <div>✊ <strong>補充子彈</strong>：最多 5 發飛彈，用完時<strong>左手握拳往下滑動</strong>即可補滿 5 發！</div>
-        <div>📷 <strong>鏡頭權限</strong>：請允許開啟手機前鏡頭以偵測雙手動作。</div>
+        <div>🔤 <strong>英文靶心</strong>：鎖定上方目標英文字母 (A~Z)，擊中 <strong>+10分</strong>，誤射 <strong>-5分</strong>。</div>
+        <div>⚡ <strong>1.3秒極速鎖定</strong>：<strong>右手張開</strong>對準氣球停留 <strong>1.3秒</strong>，自動發射重型飛彈。</div>
+        <div>♾️ <strong>無限能源飛彈</strong>：內建高能反應爐，飛彈無限供應，無需手動裝填！</div>
+        <div>📏 <strong>200公分遠距偵測</strong>：已針對 2 公尺操作距離強化手勢感應與超大字體顯示。</div>
       </div>
-      <button id="start-btn" type="button">啟動鏡頭並開始遊戲</button>
-      <div id="loading-text">正在啟動前鏡頭與手勢辨識模型，請稍候...</div>
+      <button id="start-btn" type="button">啟動前鏡頭並進入戰場</button>
+      <div id="loading-text">正在啟動前鏡頭與 AI 遠距手勢追蹤系統，請稍候...</div>
     </div>
   </div>
 
@@ -348,16 +405,19 @@
     const ctx = canvas.getContext('2d');
     const scoreDisplay = document.getElementById('score-display');
     const targetDisplay = document.getElementById('target-display');
-    const ammoText = document.getElementById('ammo-text');
-    const missileSlots = document.querySelectorAll('.missile-icon');
-    const statusBanner = document.getElementById('status-banner');
     const startOverlay = document.getElementById('start-overlay');
     const startBtn = document.getElementById('start-btn');
     const loadingText = document.getElementById('loading-text');
     const fullscreenBtn = document.getElementById('fullscreen-btn');
 
-    // ========== 全螢幕切換功能（支援原生 Fullscreen API 與 iOS/Android 滿版備援） ==========
+    // ========== 全螢幕與橫向鎖定功能 ==========
     let isPseudoFullscreen = false;
+
+    function lockLandscapeOrientation() {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }
 
     function updateFullscreenButtonText() {
       const nativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
@@ -376,18 +436,20 @@
         const reqFs = container.requestFullscreen || container.webkitRequestFullscreen || container.msRequestFullscreen;
         if (reqFs) {
           reqFs.call(container).then(() => {
+            lockLandscapeOrientation();
             updateFullscreenButtonText();
             resizeCanvas();
           }).catch(() => {
-            // 若瀏覽器阻擋原生全螢幕（例如 iPhone Safari），自動啟用 CSS 滿版全螢幕
             isPseudoFullscreen = true;
             container.classList.add('pseudo-fullscreen');
+            lockLandscapeOrientation();
             updateFullscreenButtonText();
             resizeCanvas();
           });
         } else {
           isPseudoFullscreen = true;
           container.classList.add('pseudo-fullscreen');
+          lockLandscapeOrientation();
           updateFullscreenButtonText();
           resizeCanvas();
         }
@@ -414,107 +476,186 @@
     });
 
     // ========== 遊戲狀態變數 ==========
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
     let score = 0;
-    const MAX_AMMO = 5;
-    let ammo = MAX_AMMO;
-    let targetNumber = 50;
+    let targetLetter = 'A';
     let balloons = [];
     let missiles = [];
     let explosions = [];
+    let shockwaves = [];
     let floatingTexts = [];
-    let robotAngle = 0;
+    let robotAngle = -Math.PI / 2;
+    let robotRecoil = 0;
+    let screenShake = 0;
+    let screenFlash = 0;
+    let gridOffset = 0;
 
-    // 手勢追蹤狀態
-    let rightHandPos = null;       // { x, y }
+    // 手勢追蹤狀態（針對 200 公分距離優化）
+    let rightHandPos = null;
+    let smoothedRightHandPos = null;
     let isRightHandOpen = false;
     let hoveredBalloonId = null;
     let hoverStartTime = 0;
-    const LOCK_DURATION = 1500;    // 1.5 秒
+    const LOCK_DURATION = 1300; // 1.3 秒鎖定發射
 
-    let leftHandPos = null;        // { x, y }
-    let isLeftHandFist = false;
-    let leftFistStartY = null;
-    let reloadCooldown = 0;
-
-    // 氣球顏色庫
+    // 科技霓虹能量氣球配色
     const BALLOON_COLORS = [
-      { main: '#ff595e', highlight: '#ff9296' },
-      { main: '#ffca3a', highlight: '#ffe28a' },
-      { main: '#8ac926', highlight: '#b8e86b' },
-      { main: '#1982c4', highlight: '#63b8ee' },
-      { main: '#9b5de5', highlight: '#c79ef7' },
-      { main: '#f15bb5', highlight: '#f79cd3' }
+      { main: '#ff2a6d', glow: '#ff2a6d', highlight: '#ff8fab' },
+      { main: '#05d9e8', glow: '#05d9e8', highlight: '#90f1ef' },
+      { main: '#ffbe0b', glow: '#ffbe0b', highlight: '#ffe699' },
+      { main: '#8ac926', glow: '#8ac926', highlight: '#c7f9cc' },
+      { main: '#b5179e', glow: '#f72585', highlight: '#f383d9' },
+      { main: '#3a86ff', glow: '#3a86ff', highlight: '#9bf6ff' }
     ];
 
     function resizeCanvas() {
+      const prevW = canvas.width;
+      const prevH = canvas.height;
       canvas.width = container.clientWidth || window.innerWidth;
       canvas.height = container.clientHeight || window.innerHeight;
+
+      if (balloons.length > 0 && (prevW !== canvas.width || prevH !== canvas.height)) {
+        repositionBalloons();
+      }
     }
     window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(resizeCanvas, 200);
+    });
     resizeCanvas();
 
-    // ========== 音效合成器 (Web Audio API) ==========
+    // ========== 震撼級 Web Audio API 音效合成器 ==========
     let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
     function playSound(type) {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        ensureAudio();
         const now = audioCtx.currentTime;
 
         if (type === 'launch') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(680, now + 0.25);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (type === 'hit') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          osc.frequency.setValueAtTime(783.99, now + 0.16);
-          gain.gain.setValueAtTime(0.25, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        } else if (type === 'wrong') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(160, now);
-          osc.frequency.linearRampToValueAtTime(95, now + 0.3);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-          osc.start(now);
-          osc.stop(now + 0.3);
-        } else if (type === 'reload') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(350, now);
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.22);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-          osc.start(now);
-          osc.stop(now + 0.22);
+          // 1. 重型推進器低頻衝擊
+          const subOsc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          subOsc.type = 'sawtooth';
+          subOsc.frequency.setValueAtTime(160, now);
+          subOsc.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+          subGain.gain.setValueAtTime(0.45, now);
+          subGain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+          subOsc.connect(subGain);
+          subGain.connect(audioCtx.destination);
+          subOsc.start(now);
+          subOsc.stop(now + 0.38);
+
+          // 2. 高頻電漿嘯叫推進音
+          const jetOsc = audioCtx.createOscillator();
+          const jetGain = audioCtx.createGain();
+          jetOsc.type = 'triangle';
+          jetOsc.frequency.setValueAtTime(320, now);
+          jetOsc.frequency.exponentialRampToValueAtTime(1250, now + 0.32);
+          jetGain.gain.setValueAtTime(0.28, now);
+          jetGain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+          jetOsc.connect(jetGain);
+          jetGain.connect(audioCtx.destination);
+          jetOsc.start(now);
+          jetOsc.stop(now + 0.32);
+        } else if (type === 'explosion' || type === 'hit' || type === 'wrong') {
+          // 1. 白噪音震盪爆炸波 (Explosion Noise Burst)
+          const bufferSize = audioCtx.sampleRate * 0.65;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.18));
+          }
+          const whiteNoise = audioCtx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.exponentialRampToValueAtTime(95, now + 0.6);
+
+          const noiseGain = audioCtx.createGain();
+          noiseGain.gain.setValueAtTime(0.65, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.65);
+
+          whiteNoise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          whiteNoise.start(now);
+
+          // 2. 超重低音震波 (Sub-Bass Boom)
+          const boomOsc = audioCtx.createOscillator();
+          const boomGain = audioCtx.createGain();
+          boomOsc.type = 'sine';
+          boomOsc.frequency.setValueAtTime(135, now);
+          boomOsc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+          boomGain.gain.setValueAtTime(0.7, now);
+          boomGain.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+          boomOsc.connect(boomGain);
+          boomGain.connect(audioCtx.destination);
+          boomOsc.start(now);
+          boomOsc.stop(now + 0.55);
+
+          // 3. 命中或失誤提示音
+          if (type === 'hit') {
+            const chime = audioCtx.createOscillator();
+            const chimeGain = audioCtx.createGain();
+            chime.type = 'triangle';
+            chime.frequency.setValueAtTime(587.33, now + 0.08);
+            chime.frequency.setValueAtTime(880, now + 0.18);
+            chime.frequency.setValueAtTime(1174.66, now + 0.28);
+            chimeGain.gain.setValueAtTime(0.28, now + 0.08);
+            chimeGain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+            chime.connect(chimeGain);
+            chimeGain.connect(audioCtx.destination);
+            chime.start(now + 0.08);
+            chime.stop(now + 0.5);
+          } else if (type === 'wrong') {
+            const buzz = audioCtx.createOscillator();
+            const buzzGain = audioCtx.createGain();
+            buzz.type = 'sawtooth';
+            buzz.frequency.setValueAtTime(140, now + 0.1);
+            buzz.frequency.linearRampToValueAtTime(75, now + 0.45);
+            buzzGain.gain.setValueAtTime(0.32, now + 0.1);
+            buzzGain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+            buzz.connect(buzzGain);
+            buzzGain.connect(audioCtx.destination);
+            buzz.start(now + 0.1);
+            buzz.stop(now + 0.45);
+          }
         }
       } catch (err) {}
     }
 
-    // ========== 氣球與目標生成邏輯 ==========
+    // ========== 氣球與英文目標生成邏輯（針對 200 公分距離放大） ==========
     function randomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    function createBalloon(forcedNumber = null) {
-      const radius = Math.max(36, Math.min(canvas.width, canvas.height) * 0.068);
-      const marginX = radius + 65; // 避開右側子彈區
-      const x = randomInt(radius + 24, Math.max(radius + 40, canvas.width - marginX));
-      const y = randomInt(120, Math.max(180, canvas.height - 190));
+    function getBalloonBounds() {
+      // 加大氣球半徑，讓 200 公分外的玩家看清楚英文字母且更容易瞄準
+      const radius = Math.max(36, Math.min(canvas.width * 0.056, canvas.height * 0.125));
+      const minX = radius + 34;
+      const maxX = Math.max(minX + 60, canvas.width - radius - 96);
+      const minY = radius + 84;
+      const maxY = Math.max(minY + 40, canvas.height - radius - 125);
+      return { radius, minX, maxX, minY, maxY };
+    }
+
+    function createBalloon(forcedLetter = null) {
+      const { radius, minX, maxX, minY, maxY } = getBalloonBounds();
+      const x = randomInt(minX, maxX);
+      const y = randomInt(minY, maxY);
       const color = BALLOON_COLORS[randomInt(0, BALLOON_COLORS.length - 1)];
-      const num = forcedNumber !== null ? forcedNumber : randomInt(1, 99);
+      const letter = forcedLetter !== null ? forcedLetter : ALPHABET[randomInt(0, ALPHABET.length - 1)];
 
       return {
         id: Math.random().toString(36).substr(2, 9),
@@ -523,62 +664,62 @@
         baseX: x,
         baseY: y,
         radius,
-        number: num,
+        letter,
         color,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.015
+        speed: 0.014 + Math.random() * 0.014
       };
+    }
+
+    function repositionBalloons() {
+      const { radius, minX, maxX, minY, maxY } = getBalloonBounds();
+      balloons.forEach((b, idx) => {
+        b.radius = radius;
+        let attempts = 0;
+        let nx, ny;
+        do {
+          nx = randomInt(minX, maxX);
+          ny = randomInt(minY, maxY);
+          attempts++;
+        } while (
+          attempts < 35 &&
+          balloons.slice(0, idx).some(other => Math.hypot(other.baseX - nx, other.baseY - ny) < radius * 2.25)
+        );
+        b.baseX = nx;
+        b.baseY = ny;
+        b.x = nx;
+        b.y = ny;
+      });
     }
 
     function spawnWave() {
       balloons = [];
       const count = 6;
-      const usedNumbers = new Set();
-      targetNumber = randomInt(1, 99);
-      usedNumbers.add(targetNumber);
-      targetDisplay.textContent = targetNumber;
+      const usedLetters = new Set();
+      targetLetter = ALPHABET[randomInt(0, ALPHABET.length - 1)];
+      usedLetters.add(targetLetter);
+      targetDisplay.textContent = targetLetter;
 
-      // 產生目標氣球
-      const targetBalloon = createBalloon(targetNumber);
+      const targetBalloon = createBalloon(targetLetter);
       balloons.push(targetBalloon);
 
-      // 產生其他干擾氣球（確保位置不重疊）
       for (let i = 1; i < count; i++) {
-        let num;
+        let letter;
         do {
-          num = randomInt(1, 99);
-        } while (usedNumbers.has(num));
-        usedNumbers.add(num);
+          letter = ALPHABET[randomInt(0, ALPHABET.length - 1)];
+        } while (usedLetters.has(letter));
+        usedLetters.add(letter);
 
         let candidate;
         let attempts = 0;
         do {
-          candidate = createBalloon(num);
+          candidate = createBalloon(letter);
           attempts++;
         } while (
-          attempts < 25 &&
-          balloons.some(b => Math.hypot(b.x - candidate.x, b.y - candidate.y) < b.radius + candidate.radius + 16)
+          attempts < 40 &&
+          balloons.some(b => Math.hypot(b.x - candidate.x, b.y - candidate.y) < b.radius + candidate.radius + 18)
         );
         balloons.push(candidate);
-      }
-    }
-
-    function updateAmmoUI() {
-      ammoText.textContent = `${ammo} / ${MAX_AMMO}`;
-      missileSlots.forEach((slot, idx) => {
-        if (idx < ammo) {
-          slot.classList.remove('empty');
-        } else {
-          slot.classList.add('empty');
-        }
-      });
-
-      if (ammo === 0) {
-        statusBanner.textContent = '⚠️ 子彈已用完！請用【左手握拳往下滑】補足 5 發子彈';
-        statusBanner.classList.add('warning');
-      } else {
-        statusBanner.textContent = '🖐️ 右手張開停留在目標氣球 1.5 秒發射飛彈';
-        statusBanner.classList.remove('warning');
       }
     }
 
@@ -594,46 +735,70 @@
     }
 
     function createExplosion(x, y, color) {
-      for (let i = 0; i < 26; i++) {
-        const angle = (Math.PI * 2 * i) / 26 + Math.random() * 0.2;
-        const speed = 2 + Math.random() * 6;
+      // 觸發畫面強烈震動與閃光
+      screenShake = 18;
+      screenFlash = 0.45;
+
+      // 多重衝擊波光環
+      shockwaves.push({ x, y, radius: 12, maxRadius: 175, alpha: 1, color: '#ffffff', lineWidth: 8 });
+      shockwaves.push({ x, y, radius: 8, maxRadius: 130, alpha: 0.9, color: color, lineWidth: 5 });
+
+      // 高密度火花碎片
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.3;
+        const speed = 3 + Math.random() * 9.5;
         explosions.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: 4 + Math.random() * 5,
-          color,
-          alpha: 1
+          radius: 3.5 + Math.random() * 6,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffbe0b' : color),
+          alpha: 1,
+          decay: 0.022 + Math.random() * 0.018
         });
       }
     }
 
-    // ========== 發射飛彈 ==========
+    // ========== 發射重型電漿飛彈 ==========
     function fireMissile(targetBalloon) {
-      if (ammo <= 0) return;
-      ammo--;
-      updateAmmoUI();
       playSound('launch');
+      robotRecoil = 14;
+      screenShake = Math.max(screenShake, 6);
 
       const robotX = canvas.width / 2;
-      const robotY = canvas.height - 65;
+      const robotY = canvas.height - 48;
       robotAngle = Math.atan2(targetBalloon.y - robotY, targetBalloon.x - robotX);
 
+      // 砲口發射閃光粒子
+      for (let i = 0; i < 14; i++) {
+        const spread = robotAngle + (Math.random() - 0.5) * 0.8;
+        const spd = 3 + Math.random() * 6;
+        explosions.push({
+          x: robotX + Math.cos(robotAngle) * 32,
+          y: robotY - 22 + Math.sin(robotAngle) * 32,
+          vx: Math.cos(spread) * spd,
+          vy: Math.sin(spread) * spd,
+          radius: 3 + Math.random() * 4,
+          color: '#00f5d4',
+          alpha: 1,
+          decay: 0.05
+        });
+      }
+
       missiles.push({
-        x: robotX,
-        y: robotY - 25,
+        x: robotX + Math.cos(robotAngle) * 28,
+        y: robotY - 22 + Math.sin(robotAngle) * 28,
         targetId: targetBalloon.id,
         targetX: targetBalloon.x,
         targetY: targetBalloon.y,
-        speed: 18,
+        speed: 23,
         trail: []
       });
     }
 
-    // ========== 手勢狀態判斷 ==========
+    // ========== 手勢狀態判斷（針對 200 公分遠距離寬鬆化） ==========
     function detectHandGesture(landmarks) {
-      // 計算指尖與掌心（手腕 landmark 0）的距離，判斷張開或握拳
       const wrist = landmarks[0];
       const fingerTips = [8, 12, 16, 20];
       const fingerPips = [6, 10, 14, 18];
@@ -642,187 +807,217 @@
       for (let i = 0; i < 4; i++) {
         const tipDist = Math.hypot(landmarks[fingerTips[i]].x - wrist.x, landmarks[fingerTips[i]].y - wrist.y);
         const pipDist = Math.hypot(landmarks[fingerPips[i]].x - wrist.x, landmarks[fingerPips[i]].y - wrist.y);
-        if (tipDist > pipDist * 1.12) {
+        // 遠距離手部像素較小，門檻調為 1.05 確保張開動作高靈敏度辨識
+        if (tipDist > pipDist * 1.05) {
           extendedCount++;
         }
       }
 
       if (extendedCount >= 3) return 'OPEN';
-      if (extendedCount <= 1) return 'FIST';
       return 'NEUTRAL';
     }
 
-    // ========== MediaPipe 結果回呼 ==========
+    // ========== MediaPipe 結果回呼（僅追蹤右手張開） ==========
     function onResults(results) {
       rightHandPos = null;
       isRightHandOpen = false;
-      leftHandPos = null;
-      isLeftHandFist = false;
 
       if (results.multiHandLandmarks && results.multiHandedness) {
         for (let i = 0; i < results.multiHandLandmarks.length; i++) {
           const landmarks = results.multiHandLandmarks[i];
-          const label = results.multiHandedness[i].label; // MediaPipe 前鏡頭鏡像下 'Left' 實際上是使用者的右手
+          const label = results.multiHandedness[i].label;
 
-          // 掌心中心座標（鏡像翻轉 X 軸以符合前鏡頭直覺操作）
-          const palmX = (1 - landmarks[9].x) * canvas.width;
-          const palmY = landmarks[9].y * canvas.height;
-          const gesture = detectHandGesture(landmarks);
-
-          // 判斷使用者實際右手（前置鏡頭鏡像後，MediaPipe 回傳 Left 為使用者右手）
+          // 前鏡頭鏡像下 'Left' 標籤對應使用者的右手
           if (label === 'Left') {
+            const palmX = (1 - landmarks[9].x) * canvas.width;
+            const palmY = landmarks[9].y * canvas.height;
+            const gesture = detectHandGesture(landmarks);
+
             rightHandPos = { x: palmX, y: palmY };
             isRightHandOpen = (gesture === 'OPEN');
-          } else if (label === 'Right') {
-            leftHandPos = { x: palmX, y: palmY };
-            isLeftHandFist = (gesture === 'FIST');
+
+            // 座標平滑濾波，消除 200 公分遠距離追蹤時的微幅抖動
+            if (!smoothedRightHandPos) {
+              smoothedRightHandPos = { x: palmX, y: palmY };
+            } else {
+              smoothedRightHandPos.x += (palmX - smoothedRightHandPos.x) * 0.42;
+              smoothedRightHandPos.y += (palmY - smoothedRightHandPos.y) * 0.42;
+            }
+            break;
           }
         }
       }
 
-      // 處理左手握拳往下滑補子彈
-      if (isLeftHandFist && leftHandPos) {
-        if (leftFistStartY === null) {
-          leftFistStartY = leftHandPos.y;
-        } else {
-          const deltaY = leftHandPos.y - leftFistStartY;
-          if (deltaY > canvas.height * 0.14 && Date.now() > reloadCooldown) {
-            if (ammo === 0) {
-              ammo = MAX_AMMO;
-              updateAmmoUI();
-              playSound('reload');
-              addFloatingText(leftHandPos.x, leftHandPos.y, '🚀 飛彈已補滿 5 發！', '#6fffe9');
-              reloadCooldown = Date.now() + 1200;
-            }
-            leftFistStartY = null;
-          }
-        }
-      } else {
-        leftFistStartY = null;
+      if (!rightHandPos) {
+        smoothedRightHandPos = null;
       }
     }
 
-    // ========== 繪製機器人 ==========
+    // ========== 繪製科技感動態背景網格與雷達 ==========
+    function drawSciFiBackground() {
+      gridOffset = (gridOffset + 0.6) % 48;
+
+      ctx.save();
+      // 科技賽博網格線
+      ctx.strokeStyle = 'rgba(0, 245, 212, 0.08)';
+      ctx.lineWidth = 1;
+
+      for (let x = gridOffset; x < canvas.width; x += 48) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = gridOffset; y < canvas.height; y += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // 底部雷達同心圓弧線
+      const rx = canvas.width / 2;
+      const ry = canvas.height - 44;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.lineWidth = 1.5;
+      [140, 260, 380].forEach(r => {
+        ctx.beginPath();
+        ctx.arc(rx, ry, r, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // ========== 繪製未來科技感機器人砲塔 ==========
     function drawRobot() {
       const rx = canvas.width / 2;
-      const ry = canvas.height - 62;
+      const ry = canvas.height - 44;
+      if (robotRecoil > 0) robotRecoil *= 0.82;
 
       ctx.save();
       ctx.translate(rx, ry);
 
-      // 底座履帶
-      ctx.fillStyle = '#3a506b';
-      ctx.strokeStyle = '#6fffe9';
+      // 能量底座光暈
+      ctx.shadowColor = '#00f5d4';
+      ctx.shadowBlur = 16;
+
+      // 裝甲履帶底座
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#00f5d4';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(-46, 18, 92, 24, 12);
+      ctx.roundRect(-54, 14, 108, 24, 12);
       ctx.fill();
       ctx.stroke();
 
-      // 機器人身體
-      ctx.fillStyle = '#1c2541';
+      // 機器人裝甲胸甲
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#38bdf8';
       ctx.beginPath();
-      ctx.roundRect(-34, -22, 68, 42, 10);
+      ctx.roundRect(-38, -22, 76, 38, 10);
       ctx.fill();
       ctx.stroke();
 
-      // 胸口能量核心
-      ctx.fillStyle = ammo > 0 ? '#06d6a0' : '#ff595e';
+      // 無限能源反應爐核心
+      ctx.fillStyle = '#00f5d4';
       ctx.beginPath();
-      ctx.arc(0, 0, 10, 0, Math.PI * 2);
+      ctx.arc(0, -2, 11, 0, Math.PI * 2);
       ctx.fill();
 
-      // 旋轉飛彈發射砲管
+      // 雙管電漿飛彈發射器（帶後座力動畫）
       ctx.save();
-      ctx.translate(0, -24);
+      ctx.translate(0, -22);
       ctx.rotate(robotAngle + Math.PI / 2);
-      ctx.fillStyle = '#ff9f1c';
+      ctx.translate(0, robotRecoil);
+
+      ctx.fillStyle = '#0284c7';
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(-10, -34, 20, 34, 5);
+      ctx.roundRect(-13, -40, 26, 40, 6);
       ctx.fill();
       ctx.stroke();
+
+      // 砲口發光導軌
+      ctx.fillStyle = '#ffbe0b';
+      ctx.fillRect(-4, -42, 8, 14);
       ctx.restore();
 
-      // 機器人頭部
-      ctx.fillStyle = '#5bc0be';
+      // 科技感戰術頭盔
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#00f5d4';
       ctx.beginPath();
-      ctx.roundRect(-22, -52, 44, 26, 8);
+      ctx.roundRect(-24, -50, 48, 24, 8);
       ctx.fill();
+      ctx.stroke();
 
-      // 機器人雙眼
-      ctx.fillStyle = '#0b132b';
-      ctx.beginPath();
-      ctx.arc(-9, -40, 4.5, 0, Math.PI * 2);
-      ctx.arc(9, -40, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      // 賽博發光護目鏡
+      ctx.fillStyle = '#00f5d4';
+      ctx.fillRect(-16, -41, 32, 7);
 
       ctx.restore();
     }
 
-    // ========== 繪製氣球 ==========
+    // ========== 繪製科技能量氣球與英文字母 ==========
     function drawBalloons(now) {
       let currentHoverId = null;
 
       balloons.forEach(b => {
         b.phase += b.speed;
-        b.x = b.baseX + Math.sin(b.phase) * 10;
-        b.y = b.baseY + Math.cos(b.phase * 1.3) * 8;
+        b.x = b.baseX + Math.sin(b.phase) * 9;
+        b.y = b.baseY + Math.cos(b.phase * 1.3) * 6;
 
-        // 檢查右手張開是否停留在氣球上
-        if (rightHandPos && isRightHandOpen && ammo > 0) {
-          const dist = Math.hypot(rightHandPos.x - b.x, rightHandPos.y - b.y);
-          if (dist <= b.radius + 18) {
+        // 200 公分遠距離加大鎖定感應半徑 (+28px)
+        if (smoothedRightHandPos && isRightHandOpen) {
+          const dist = Math.hypot(smoothedRightHandPos.x - b.x, smoothedRightHandPos.y - b.y);
+          if (dist <= b.radius + 28) {
             currentHoverId = b.id;
           }
         }
 
-        // 繪製氣球繩子
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        // 能量牽引光束（取代傳統繩子）
+        ctx.save();
+        ctx.strokeStyle = b.color.glow;
+        ctx.globalAlpha = 0.45;
         ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(b.x, b.y + b.radius);
-        ctx.quadraticCurveTo(b.x + Math.sin(b.phase) * 12, b.y + b.radius + 22, b.x, b.y + b.radius + 42);
+        ctx.lineTo(b.x, b.y + b.radius + 28);
         ctx.stroke();
+        ctx.restore();
 
-        // 繪製氣球本體
+        // 氣球發光外殼
         ctx.save();
+        ctx.shadowColor = b.color.glow;
+        ctx.shadowBlur = 18;
         ctx.beginPath();
-        ctx.ellipse(b.x, b.y, b.radius * 0.92, b.radius * 1.05, 0, 0, Math.PI * 2);
+        ctx.ellipse(b.x, b.y, b.radius * 0.94, b.radius * 1.04, 0, 0, Math.PI * 2);
         ctx.fillStyle = b.color.main;
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
 
-        // 氣球高光
+        // 科技全息光澤
+        ctx.shadowBlur = 0;
         ctx.beginPath();
-        ctx.ellipse(b.x - b.radius * 0.32, b.y - b.radius * 0.35, b.radius * 0.18, b.radius * 0.32, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(b.x - b.radius * 0.32, b.y - b.radius * 0.35, b.radius * 0.16, b.radius * 0.3, -0.4, 0, Math.PI * 2);
         ctx.fillStyle = b.color.highlight;
         ctx.fill();
 
-        // 氣球底部結
-        ctx.beginPath();
-        ctx.moveTo(b.x - 6, b.y + b.radius * 1.04);
-        ctx.lineTo(b.x + 6, b.y + b.radius * 1.04);
-        ctx.lineTo(b.x, b.y + b.radius * 1.16);
-        ctx.closePath();
-        ctx.fillStyle = b.color.main;
-        ctx.fill();
-
-        // 氣球數字
+        // 超大高對比英文字母（確保 200 公分外清晰可見）
         ctx.fillStyle = '#ffffff';
-        ctx.font = `900 ${Math.round(b.radius * 0.72)}px "PingFang TC", sans-serif`;
+        ctx.font = `900 ${Math.round(b.radius * 0.85)}px "Orbitron", "Arial Black", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0,0,0,0.6)';
-        ctx.shadowBlur = 6;
-        ctx.fillText(b.number, b.x, b.y);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 8;
+        ctx.fillText(b.letter, b.x, b.y + 2);
         ctx.restore();
       });
 
-      // 處理 1.5 秒鎖定計時與蓄力環
+      // 1.3 秒雷射鎖定進度環
       if (currentHoverId !== null) {
         if (hoveredBalloonId !== currentHoverId) {
           hoveredBalloonId = currentHoverId;
@@ -833,13 +1028,25 @@
           const elapsed = now - hoverStartTime;
           const progress = Math.min(1, elapsed / LOCK_DURATION);
 
-          // 機器人即時瞄準
           const robotX = canvas.width / 2;
-          const robotY = canvas.height - 65;
+          const robotY = canvas.height - 48;
           robotAngle = Math.atan2(targetB.y - robotY, targetB.x - robotX);
 
-          // 繪製金色蓄力進度圓環
+          // 繪製機器人到氣球的雷射瞄準輔助線
           ctx.save();
+          ctx.strokeStyle = `rgba(255, 190, 11, ${0.25 + progress * 0.55})`;
+          ctx.lineWidth = 2 + progress * 2;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(robotX, robotY - 22);
+          ctx.lineTo(targetB.x, targetB.y);
+          ctx.stroke();
+          ctx.restore();
+
+          // 繪製金色科技鎖定圓環
+          ctx.save();
+          ctx.shadowColor = '#ffbe0b';
+          ctx.shadowBlur = 15;
           ctx.beginPath();
           ctx.arc(targetB.x, targetB.y, targetB.radius + 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
           ctx.strokeStyle = '#ffbe0b';
@@ -860,7 +1067,7 @@
       }
     }
 
-    // ========== 更新與繪製飛彈 ==========
+    // ========== 更新與繪製重型電漿飛彈 ==========
     function updateAndDrawMissiles() {
       for (let i = missiles.length - 1; i >= 0; i--) {
         const m = missiles[i];
@@ -876,27 +1083,26 @@
         const angle = Math.atan2(dy, dx);
 
         m.trail.push({ x: m.x, y: m.y });
-        if (m.trail.length > 10) m.trail.shift();
+        if (m.trail.length > 14) m.trail.shift();
 
-        if (dist <= m.speed + 12) {
-          // 飛彈擊中氣球
+        if (dist <= m.speed + 14) {
           missiles.splice(i, 1);
           if (targetB) {
             createExplosion(targetB.x, targetB.y, targetB.color.main);
             const idx = balloons.findIndex(b => b.id === targetB.id);
             if (idx !== -1) balloons.splice(idx, 1);
 
-            if (targetB.number === targetNumber) {
+            if (targetB.letter === targetLetter) {
               score += 10;
               scoreDisplay.textContent = score;
               playSound('hit');
-              addFloatingText(targetB.x, targetB.y, '+10 分！命中目標！', '#06d6a0');
-              setTimeout(spawnWave, 450);
+              addFloatingText(targetB.x, targetB.y, '+10 分！精準命中！', '#00f5d4');
+              setTimeout(spawnWave, 420);
             } else {
               score -= 5;
               scoreDisplay.textContent = score;
               playSound('wrong');
-              addFloatingText(targetB.x, targetB.y, '-5 分！射錯數字囉', '#ff595e');
+              addFloatingText(targetB.x, targetB.y, `-5 分！誤擊字母 ${targetB.letter}`, '#ff2a6d');
             }
           }
           continue;
@@ -905,51 +1111,81 @@
         m.x += Math.cos(angle) * m.speed;
         m.y += Math.sin(angle) * m.speed;
 
-        // 繪製飛彈尾焰軌跡
+        // 熾熱電漿尾焰軌跡
         m.trail.forEach((pt, idx) => {
+          const ratio = idx / m.trail.length;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, (idx / m.trail.length) * 6, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 159, 28, ${idx / m.trail.length})`;
+          ctx.arc(pt.x, pt.y, ratio * 9, 0, Math.PI * 2);
+          ctx.fillStyle = idx % 2 === 0
+            ? `rgba(0, 245, 212, ${ratio * 0.85})`
+            : `rgba(255, 190, 11, ${ratio * 0.9})`;
           ctx.fill();
         });
 
-        // 繪製飛彈本體
+        // 飛彈本體（放大並增加發光外框）
         ctx.save();
         ctx.translate(m.x, m.y);
         ctx.rotate(angle);
+        ctx.shadowColor = '#00f5d4';
+        ctx.shadowBlur = 14;
+
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.moveTo(16, 0);
-        ctx.lineTo(-10, -7);
-        ctx.lineTo(-6, 0);
-        ctx.lineTo(-10, 7);
+        ctx.moveTo(22, 0);
+        ctx.lineTo(-12, -8);
+        ctx.lineTo(-7, 0);
+        ctx.lineTo(-12, 8);
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#ff595e';
+        ctx.fillStyle = '#ff2a6d';
         ctx.beginPath();
-        ctx.moveTo(16, 0);
-        ctx.lineTo(6, -4);
-        ctx.lineTo(6, 4);
+        ctx.moveTo(22, 0);
+        ctx.lineTo(8, -4.5);
+        ctx.lineTo(8, 4.5);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
     }
 
-    // ========== 繪製爆炸與浮動分數 ==========
+    // ========== 繪製震撼爆炸粒子、衝擊波與浮動分數 ==========
     function updateAndDrawEffects() {
+      // 衝擊波光環
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.radius += (sw.maxRadius - sw.radius) * 0.16;
+        sw.alpha -= 0.04;
+        if (sw.alpha <= 0) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = sw.alpha;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = sw.lineWidth * sw.alpha;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 爆炸火花粒子
       for (let i = explosions.length - 1; i >= 0; i--) {
         const p = explosions[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.alpha -= 0.035;
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+        p.alpha -= p.decay;
         if (p.alpha <= 0) {
           explosions.splice(i, 1);
           continue;
         }
         ctx.save();
         ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 10;
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -957,118 +1193,160 @@
         ctx.restore();
       }
 
+      // 浮動戰績文字
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
         ft.y += ft.vy;
-        ft.alpha -= 0.02;
+        ft.alpha -= 0.018;
         if (ft.alpha <= 0) {
           floatingTexts.splice(i, 1);
           continue;
         }
         ctx.save();
         ctx.globalAlpha = ft.alpha;
-        ctx.font = '900 22px "PingFang TC", sans-serif';
+        ctx.font = '900 26px "PingFang TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = ft.color;
         ctx.shadowColor = '#000000';
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 8;
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
     }
 
-    // ========== 繪製雙手遊標提示 ==========
+    // ========== 繪製科技感右手戰術準星 ==========
     function drawHandCursors() {
-      if (rightHandPos) {
+      if (smoothedRightHandPos) {
+        const { x, y } = smoothedRightHandPos;
         ctx.save();
+        ctx.shadowColor = isRightHandOpen ? '#00f5d4' : '#94a3b8';
+        ctx.shadowBlur = 12;
+        ctx.strokeStyle = isRightHandOpen ? '#00f5d4' : '#94a3b8';
+        ctx.lineWidth = 3.5;
+
+        // 外環準星
         ctx.beginPath();
-        ctx.arc(rightHandPos.x, rightHandPos.y, 20, 0, Math.PI * 2);
-        ctx.strokeStyle = isRightHandOpen ? '#06d6a0' : '#adb5bd';
-        ctx.lineWidth = 4;
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 13px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isRightHandOpen ? '🖐️ 右手瞄準中' : '右手請張開', rightHandPos.x, rightHandPos.y + 34);
-        ctx.restore();
-      }
-
-      if (leftHandPos) {
-        ctx.save();
+        // 十字準星刻度
+        const tick = 10;
         ctx.beginPath();
-        ctx.arc(leftHandPos.x, leftHandPos.y, 20, 0, Math.PI * 2);
-        ctx.strokeStyle = isLeftHandFist ? '#ffbe0b' : '#5bc0be';
-        ctx.lineWidth = 4;
+        ctx.moveTo(x - 32, y); ctx.lineTo(x - 32 + tick, y);
+        ctx.moveTo(x + 32, y); ctx.lineTo(x + 32 - tick, y);
+        ctx.moveTo(x, y - 32); ctx.lineTo(x, y - 32 + tick);
+        ctx.moveTo(x, y + 32); ctx.lineTo(x, y + 32 - tick);
         ctx.stroke();
 
-        ctx.fillStyle = '#ffbe0b';
-        ctx.font = '700 13px sans-serif';
+        ctx.fillStyle = isRightHandOpen ? '#00f5d4' : '#cbd5e1';
+        ctx.font = '800 15px "PingFang TC", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(isLeftHandFist ? '✊ 左手握拳(往下滑補彈)' : '左手', leftHandPos.x, leftHandPos.y + 34);
+        ctx.fillText(isRightHandOpen ? '⚡ 鎖定中' : '請張開右手', x, y + 46);
         ctx.restore();
       }
     }
 
     // ========== 主遊戲迴圈 ==========
     function gameLoop(now) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
 
-      // 繪製微弱的鏡像前鏡頭背景，方便玩家對準位置
-      if (videoElement.readyState >= 2) {
+      // 爆炸震動位移效果
+      if (screenShake > 0.5) {
+        const dx = (Math.random() - 0.5) * screenShake * 1.6;
+        const dy = (Math.random() - 0.5) * screenShake * 1.6;
+        ctx.translate(dx, dy);
+        screenShake *= 0.86;
+      } else {
+        screenShake = 0;
+      }
+
+      ctx.clearRect(-30, -30, canvas.width + 60, canvas.height + 60);
+
+      // 鏡像前鏡頭實景融合（科技藍濾鏡感）
+      if (videoElement.readyState >= 2 && videoElement.videoWidth > 0) {
         ctx.save();
         ctx.globalAlpha = 0.22;
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
-        ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+
+        const videoRatio = videoElement.videoWidth / videoElement.videoHeight;
+        const canvasRatio = canvas.width / canvas.height;
+        let drawW, drawH, offsetX, offsetY;
+
+        if (canvasRatio > videoRatio) {
+          drawW = canvas.width;
+          drawH = canvas.width / videoRatio;
+          offsetX = 0;
+          offsetY = (canvas.height - drawH) / 2;
+        } else {
+          drawH = canvas.height;
+          drawW = canvas.height * videoRatio;
+          offsetX = (canvas.width - drawW) / 2;
+          offsetY = 0;
+        }
+
+        ctx.drawImage(videoElement, offsetX, offsetY, drawW, drawH);
         ctx.restore();
       }
 
+      drawSciFiBackground();
       drawBalloons(now);
       drawRobot();
       updateAndDrawMissiles();
       updateAndDrawEffects();
       drawHandCursors();
 
+      // 爆炸瞬間白光閃爍疊加
+      if (screenFlash > 0.01) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${screenFlash})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        screenFlash *= 0.82;
+      }
+
+      ctx.restore();
       requestAnimationFrame(gameLoop);
     }
 
-    // ========== 啟動相機與 MediaPipe ==========
+    // ========== 啟動相機與 MediaPipe（高解析度以支援 200 公分遠距離手部辨識） ==========
     async function initGame() {
       startBtn.disabled = true;
       loadingText.style.display = 'block';
+      ensureAudio();
+      lockLandscapeOrientation();
 
       try {
         const hands = new Hands({
           locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
         });
 
+        // 降低偵測門檻並使用完整複雜度模型，提升 200 公分外的小手部辨識率
         hands.setOptions({
           maxNumHands: 2,
           modelComplexity: 1,
-          minDetectionConfidence: 0.65,
-          minTrackingConfidence: 0.6
+          minDetectionConfidence: 0.5,
+          minTrackingConfidence: 0.5
         });
 
         hands.onResults(onResults);
 
+        // 提高攝影機擷取解析度至 1280x720，確保 2 公尺遠距離手部關節清晰
         const camera = new Camera(videoElement, {
           onFrame: async () => {
             await hands.send({ image: videoElement });
           },
-          width: 640,
-          height: 480,
+          width: 1280,
+          height: 720,
           facingMode: 'user'
         });
 
         await camera.start();
 
         startOverlay.style.display = 'none';
+        resizeCanvas();
         spawnWave();
-        updateAmmoUI();
         requestAnimationFrame(gameLoop);
       } catch (error) {
-        loadingText.textContent = '❌ 無法啟動前鏡頭，請確認已允許瀏覽器使用相機權限，並透過 HTTPS 網址開啟。';
+        loadingText.textContent = '❌ 無法啟動前鏡頭，請確認已允許瀏覽器相機權限並使用 HTTPS 網址。';
         startBtn.disabled = false;
       }
     }
